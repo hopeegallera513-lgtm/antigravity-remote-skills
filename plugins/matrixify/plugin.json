@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "matrixify",
+  "displayName": "Matrixify",
+  "version": "1.0.1-agy.d970bf57",
+  "description": "Manage Shopify store data through Matrixify: bulk import, export, update, and migrate.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Export all Products of my Shopify store to a spreadsheet with Matrixify",
+    "Import the Products from this spreadsheet into my Shopify store with Matrixify",
+    "Show my latest Matrixify jobs and whether any of them failed"
+  ],
+  "author": {
+    "name": "ITissible SIA",
+    "url": "https://matrixify.app"
+  },
+  "homepage": "https://matrixify.app/documentation/matrixify-mcp-server/",
+  "repository": "https://github.com/itissible/matrixify-ai-plugins",
+  "license": "MIT",
+  "keywords": [
+    "shopify",
+    "export",
+    "import",
+    "migration",
+    "ecommerce"
+  ]
+}

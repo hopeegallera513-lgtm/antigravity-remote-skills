@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "sandbox": {
+      "serverUrl": "https://mcp-d.docusign.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DOCUSIGN_ACCESS_TOKEN}"
+      },
+      "variables": [
+        {
+          "name": "DOCUSIGN_ACCESS_TOKEN",
+          "title": "Docusign developer access token",
+          "description": "An existing OAuth access token for your Docusign developer account with permissions required by the tools you intend to use. Tokens expire; replace this value when needed.",
+          "link": "https://developers.docusign.com/platform/auth/"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "antigravity-apps",
+  "displayName": "Antigravity Apps [staging]",
+  "version": "0.1.0",
+  "description": "Build, deploy, and manage live full-stack web apps on Google Cloud with free .cloud.run URLs, Firestore, Firebase Auth, zero-card Starter Tier sandboxes, existing GCP project support, and a live Apps sidecar.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Google"
+  },
+  "keywords": [
+    "apps",
+    "google cloud",
+    "cloud run",
+    "firebase",
+    "firestore",
+    "gcloud",
+    "deploy",
+    "hosting"
+  ],
+  "suggestedPrompts": [
+    "Build a full-stack web app and publish it live",
+    "Open the Apps panel and check my deployed apps",
+    "Deploy this app to Google Cloud with a .cloud.run domain"
+  ],
+  "skills": [
+    "./skills"
+  ],
+  "rules": [
+    "./rules"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "alphaearth_viewer_mcp": {
+      "args": [
+        "sidecars/alphaearth_viewer/dist/mcp_entry.cjs"
+      ],
+      "command": "node"
+    }
+  }
+}

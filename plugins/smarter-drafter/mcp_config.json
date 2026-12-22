@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "sd": {
+      "url": "${SMARTER_DRAFTER_SERVER_URL}",
+      "variables": [
+        {
+          "name": "SMARTER_DRAFTER_SERVER_URL",
+          "title": "Smarter Drafter server URL",
+          "description": "Australia and all other regions: https://mcp.smarterdrafter.com/ - UK and EU: https://mcp.smarterdrafter.co.uk/",
+          "link": "https://developers.smarterdrafter.com/reference/mcp-server"
+        }
+      ]
+    }
+  }
+}

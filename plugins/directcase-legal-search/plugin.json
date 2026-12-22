@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "directcase-legal-search",
+  "displayName": "DirectCase Legal Search",
+  "description": "Legal research over national and EU law for lawyers: legislation, case law and regulatory decisions, every result linked to its source.",
+  "version": "1.1.1",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find CJEU case law on the right to be forgotten and summarize the key holdings with citations",
+    "Quote Article 6(1)(f) GDPR and show how courts have interpreted legitimate interest",
+    "Check the case citations in this document against DirectCase sources"
+  ],
+  "author": {
+    "name": "DirectCase",
+    "url": "https://www.directcase.ai/",
+    "email": "support@directcase.ai"
+  },
+  "homepage": "https://www.directcase.ai/gb/en/docs/mcp/",
+  "repository": "https://github.com/directcase/legal-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["legal", "law", "case-law", "legislation", "eu-law", "legal-research", "legal-ai", "citations", "ecli", "mcp"]
+}

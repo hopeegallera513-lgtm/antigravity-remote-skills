@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "HealthDevelopers": {
+      "url": "https://healthdevelopers.googleapis.com/mcp",
+      "tools": {
+        "search_health_docs": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

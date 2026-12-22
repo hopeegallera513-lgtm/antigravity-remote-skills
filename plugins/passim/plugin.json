@@ -1,0 +1,37 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "passim",
+  "displayName": "Passim AI",
+  "description": "U.S. immigration law research: published and unpublished BIA/AAO and federal cases, INA/CFR, USCIS policy, citator validity checks, and visa bulletins.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Check whether Matter of A-R-C-G- is still good law and summarize its treatment history",
+    "Search unpublished BIA and AAO decisions on extreme hardship waivers",
+    "Look up the current INA, CFR, and USCIS Policy Manual rules for unlawful presence waivers"
+  ],
+  "author": {
+    "name": "Passim AI",
+    "url": "https://passimai.com"
+  },
+  "homepage": "https://passimai.com",
+  "repository": "https://github.com/passim-ai/passim-antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "immigration",
+    "immigration-law",
+    "legal",
+    "legal-research",
+    "case-law",
+    "bia",
+    "aao",
+    "uscis",
+    "ina",
+    "cfr",
+    "eoir",
+    "immcite",
+    "crimmigration",
+    "visa-bulletin",
+    "mcp"
+  ]
+}

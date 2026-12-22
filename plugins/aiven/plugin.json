@@ -1,0 +1,34 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "aiven",
+  "displayName": "Aiven",
+  "version": "1.0.6-agy.e82c293e",
+  "description": "Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Aiven",
+    "url": "https://aiven.io"
+  },
+  "homepage": "https://aiven.io",
+  "repository": "https://github.com/aiven/aiven-ai-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "aiven",
+    "postgres",
+    "pg",
+    "kafka",
+    "database",
+    "streaming",
+    "cloud",
+    "opensearch",
+    "clickhouse",
+    "valkey",
+    "kafka-connect",
+    "apps"
+  ],
+  "suggestedPrompts": [
+    "Create a free PostgreSQL service on Aiven",
+    "List my Aiven services and their status",
+    "Create a Kafka topic and produce a test message"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tolstoy": {
+      "serverUrl": "https://apilb.gotolstoy.com/mcp/v1/mcp"
+    }
+  }
+}

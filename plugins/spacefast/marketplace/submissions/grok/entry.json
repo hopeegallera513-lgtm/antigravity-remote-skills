@@ -1,0 +1,19 @@
+{
+  "name": "spacefast",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.",
+  "category": "deployment",
+  "source": {
+    "source": "url",
+    "url": "https://github.com/spacefast/plugins.git",
+    "sha": "{{PLUGINS_SHA}}"
+  },
+  "homepage": "https://spacefast.com",
+  "domains": [
+    "spacefast.com"
+  ],
+  "keywords": [
+    "spacefast",
+    "spacefast publish",
+    "publish to spacefast"
+  ]
+}

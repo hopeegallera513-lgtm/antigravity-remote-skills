@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "google-cloud-agy-remote-beta",
+  "displayName": "Google Cloud (AGY Remote Beta)",
+  "version": "0.1.1-20261221_1215_RC00",
+  "description": "AGY Remote Beta build of Google Cloud. Build, deploy, and operate on Google Cloud from your remote coding agent: get a free Starter Tier project and ship a full-stack web app to Cloud Run, or work safely in an existing Google Cloud codebase with gcloud and authentication best practices.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Google Cloud"
+  },
+  "keywords": [
+    "google cloud",
+    "gcloud",
+    "cloud run",
+    "gcp",
+    "firebase",
+    "firestore",
+    "authentication",
+    "onboarding"
+  ],
+  "suggestedPrompts": [
+    "Build a web app and deploy it to Google Cloud",
+    "Set up Google Cloud for this project",
+    "Deploy this app to Cloud Run"
+  ],
+  "skills": ["./skills"],
+  "rules": ["./rules"],
+  "hooks": ["hooks.json"]
+}

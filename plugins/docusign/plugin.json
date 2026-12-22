@@ -1,0 +1,24 @@
+{
+  "name": "docusign",
+  "displayName": "Docusign",
+  "version": "0.2.1",
+  "description": "Build, test, and debug Docusign integrations with developer skills for authentication, template-based signing, envelope status, and troubleshooting.",
+  "keywords": [
+    "docusign",
+    "esignature",
+    "integrations",
+    "developer-tools"
+  ],
+  "suggestedPrompts": [
+    "Help me build an NDA signing feature in this project.",
+    "Test my Docusign integration in a developer account.",
+    "Help me diagnose this Docusign integration error."
+  ],
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "author": {
+    "name": "Docusign",
+    "url": "https://developers.docusign.com"
+  },
+  "homepage": "https://developers.docusign.com",
+  "logo": "assets/logo.svg"
+}

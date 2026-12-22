@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "courtroom5": {
+      "serverUrl": "https://mcp.courtroom5.com/v1"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "designkit",
+  "displayName": "Designkit",
+  "version": "0.2.1",
+  "description": "Create product images, marketing visuals, videos and presentations with Designkit. Revise existing designs and export presentation files.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Designkit",
+    "url": "https://www.designkit.com"
+  },
+  "homepage": "https://www.designkit.com",
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "ecommerce",
+    "marketing",
+    "presentations",
+    "video"
+  ],
+  "suggestedPrompts": [
+    "Create coordinated product images from my product photo for an online store.",
+    "Create a three-slide English presentation introducing a smart desk lamp.",
+    "Revise the design we created, keeping the product and changing the background."
+  ],
+  "repository": "https://github.com/Meitu-Designkit/designkit-antigravity-plugin"
+}

@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "HomeDevelopers": {
+      "url": "https://homedevelopers.googleapis.com/mcp",
+      "tools": {
+        "search_documents": {
+          "eager": true
+        }
+      },
+      "timeoutSeconds": 60
+    }
+  }
+}

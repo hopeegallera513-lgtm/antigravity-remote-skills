@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "gc-ai",
+  "displayName": "GC AI",
+  "logo": "assets/logo.png",
+  "version": "1.0.0-agy.3d2221e9",
+  "description": "AI assistant for legal teams. Connect your GC AI workspace to ask legal questions grounded in your documents, draft contracts and memos, review and redline agreements, and run your team's playbooks.",
+  "suggestedPrompts": [
+    "Review this contract against my NDA playbook and flag the risky clauses",
+    "Which US state privacy laws are in effect or take effect within 12 months? Include dates and citations",
+    "Which contracts in my vault renew in the next 90 days, and what are their notice deadlines?"
+  ],
+  "author": {
+    "name": "GC AI",
+    "url": "https://gc.ai"
+  },
+  "homepage": "https://gc.ai",
+  "repository": "https://github.com/GC-AI-Inc/gc-ai-antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "contracts",
+    "research",
+    "gc-ai"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "looker",
+  "displayName": "Looker",
+  "version": "1.0.0",
+  "description": "Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML.",
+  "author": {
+    "name": "Google LLC",
+    "url": "https://cloud.google.com/looker"
+  },
+  "homepage": "https://cloud.google.com/looker/docs",
+  "repository": "https://github.com/looker-open-source/looker-skills",
+  "license": "Apache-2.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List available Looker models and explores in my instance",
+    "Run a query against an explore and summarize the top trends",
+    "Check the health of my Looker instance and dashboards"
+  ]
+}

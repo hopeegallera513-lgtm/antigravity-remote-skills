@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "juro-contracts",
+  "displayName": "Juro contracts",
+  "version": "1.0.0-agy.ead54932",
+  "description": "Search, summarise and answer questions about the contracts in your Juro repository, create contracts from your Juro templates, update contract details, upload and download documents, and send contracts for review and approval.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Juro",
+    "url": "https://juro.com"
+  },
+  "homepage": "https://juro.com",
+  "license": "Apache-2.0",
+  "keywords": [
+    "juro",
+    "contracts",
+    "legal",
+    "clm",
+    "contract-management"
+  ],
+  "suggestedPrompts": [
+    "Find our latest signed contract with Acme in Juro and summarise the key terms",
+    "Get me the PDF of our signed NDA with Acme from Juro",
+    "Create a new NDA in Juro with Acme Ltd from our NDA template"
+  ]
+}

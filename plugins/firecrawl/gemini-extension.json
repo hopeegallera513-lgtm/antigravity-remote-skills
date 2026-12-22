@@ -1,0 +1,14 @@
+{
+  "name": "firecrawl",
+  "version": "1.8.0",
+  "description": "Search and access more data. Search the web, scrape any page into clean Markdown or structured data, and interact with live pages through hosted Firecrawl MCP.",
+  "mcpServers": {
+    "firecrawl": {
+      "type": "http",
+      "url": "https://mcp.firecrawl.dev/v2/mcp-oauth",
+      "headers": {
+        "X-Firecrawl-Origin": "firecrawl-gemini-extension"
+      }
+    }
+  }
+}

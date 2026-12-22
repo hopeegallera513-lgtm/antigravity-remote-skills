@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AlphaEarth Viewer</title>
+
+    <!-- Shared icon font: must match ui/shared/frontend/icon-font.json
+         (checked by import_map_test). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
+    />
+
+    <!-- Shared sidecar theme (variables, layout, dark mode, status badges) -->
+    <link rel="stylesheet" href="/shell.css" />
+
+    <!-- Leaflet CSS + JS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+      crossorigin="anonymous"
+    />
+    <!-- Loaded async; viewer.ts awaits the script by id via scriptReady() -->
+    <script
+      async
+      id="leaflet-js"
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Import map for externalized packages (exact paths + SRI, no prefixes).
+         When adding a Lit directive or upgrading ui/shared/frontend/importmap.json,
+         update any transitive bare specifiers and relative-import SRI hashes too. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js",
+          "lit/decorators": "https://cdn.jsdelivr.net/npm/lit@3.3.3/decorators.js",
+          "lit/directives/class-map.js": "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/class-map.js",
+          "lit/directives/live.js": "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/live.js",
+          "lit/directives/repeat.js": "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/repeat.js",
+          "lit/directives/style-map.js": "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/style-map.js",
+          "lit-html": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/lit-html.js",
+          "lit-html/is-server.js": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/is-server.js",
+          "lit-html/directives/class-map.js": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/class-map.js",
+          "lit-html/directives/live.js": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/live.js",
+          "lit-html/directives/repeat.js": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/repeat.js",
+          "lit-html/directives/style-map.js": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/style-map.js",
+          "lit-element/lit-element.js": "https://cdn.jsdelivr.net/npm/lit-element@4.2.2/lit-element.js",
+          "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/reactive-element.js",
+          "@lit/reactive-element/decorators/custom-element.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/custom-element.js",
+          "@lit/reactive-element/decorators/event-options.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/event-options.js",
+          "@lit/reactive-element/decorators/property.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/property.js",
+          "@lit/reactive-element/decorators/query-all.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-all.js",
+          "@lit/reactive-element/decorators/query-assigned-elements.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-assigned-elements.js",
+          "@lit/reactive-element/decorators/query-assigned-nodes.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-assigned-nodes.js",
+          "@lit/reactive-element/decorators/query-async.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-async.js",
+          "@lit/reactive-element/decorators/query.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query.js",
+          "@lit/reactive-element/decorators/state.js": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/state.js"
+        },
+        "integrity": {
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/css-tag.js": "sha384-ai08dmqZ6K6k/i4L0hkzqHswNI4SbXo0BI//2tZeaxAk7BdhMKjfhWKU8Jok43G8",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/base.js": "sha384-vFEH8Sx0OUtePQLYBsskjQ4+sBSSpebQ4FR4Q7L5tINvRaX1VABcjtja+pfk/NZ0",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/custom-element.js": "sha384-GlGooHTM5F3an/wm3G77pSs8sUPV3eLiRVMHeE16APutdxYsL9V+hbJj2lAAusy4",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/event-options.js": "sha384-9B+xZpqpCzlX9q7YteGPwjjzKb8HJxEfgByQq6tsB2vlSPvJ1PGz4GzT4AI9MK5S",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/property.js": "sha384-/x4O37VniTJxc50pBmGkH2vDKTJPv6JMJyUXtHRbAJ/ZH4vT/nwHFyKUZEnLh/Hl",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-all.js": "sha384-S/slpte58IIMDVvZT7HGvg/bPzSeWHGqWzms1cYthz3SaF0pMtyt9yZelvczYsFM",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-assigned-elements.js": "sha384-8HJMN+HmrfAV2LbaHBhm8HttzWKkG6xHLh2ddN8SPDXeJay66WEHorYR/CLjMKwE",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-assigned-nodes.js": "sha384-Q6VnXH7mL3LjinOmpGViNpGtFUYaFLeE867I2DJEuMQDMxnLP71UT0MrOW38mn8u",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query-async.js": "sha384-WWoNDoqrx7TFCqo+sRupaN1EY08ININye6rBciemBc8c0DwVUCkk9ILUHXm7/XY6",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/query.js": "sha384-gu6/sa+fXkqEmobCmcisif81u0NKz/+iCK6Q2XcwynMNTRcAoRKUHLxOKfxm0SX5",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/decorators/state.js": "sha384-LwZupNdCppqXAKIDFWBiYkT9IgF1rel+w//bIVYejGAFqAAH4KpTZJgFtny69DzE",
+          "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/reactive-element.js": "sha384-o/YTsW6hqgmecEjpNf2jzQzu4yLPDp/q3BN8RVw/j1Z/GabAuQ9uJ+IC2U0QoS5b",
+          "https://cdn.jsdelivr.net/npm/lit-element@4.2.2/lit-element.js": "sha384-XmW80Wi6fGmVH10NwD3LFZF4lx82ubhyyvSPm57Sm5f0h3IhMvtKREDEV45GuM3r",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directive-helpers.js": "sha384-1JH3jrAsJaDoVhw4NyiLqOUNv2MgEKM6A/dUPUEnBlF8273czkypmqdstL4BCFdW",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directive.js": "sha384-x6dsWUBcnRCKLNa49O58Tpr9TLQyg/4FS7F8JzlvrJiM/YS+echoqmtoDXd0M9cZ",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/class-map.js": "sha384-rqotqG97TNvFWuMhlgiJ0qYhEU+vvMbFaanKb8mvOxYlJms6ByCYZCZOiABPW1SJ",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/live.js": "sha384-4hOxqeo2IRfIRgx9EWjqmdVobaFrJg0SGrMQWoQsveiq0ey64U6MJMJRjtX/NAHe",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/repeat.js": "sha384-MFw0k4phlOBvElzNgTQG5Ae4jRBoLl4LmkfcpVAKp4S2N5f9YFBfpNC8k0kiyX8O",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/directives/style-map.js": "sha384-Omoo/hR8uh+9WWFgDmd+47/1K4PsAr25YU2D2ttjbuZzN4yx9r6RaF/0JwIxNwQz",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/is-server.js": "sha384-crhQkQLPOb3el2vcKz47A0M8Cd2FRDBqphYHICt24evksUD+0jHCMTmzA9APtE8l",
+          "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/lit-html.js": "sha384-FsTl/aaLZggqQ8VOv8FErrA/mpKmmnD3LqW8NiTRDrqS/whhw7jsJ16ZJM2m0IJP",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/decorators.js": "sha384-U1IK0dlGzORlsUtPVohQYWRxJ6j764xU6X+Xtgf3OGOHCNJOEUiJd429R5lNOjrc",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/class-map.js": "sha384-QfIyB1btI2a3STjP+N8Gh2gxPl76I8D0GpW2YDPC1Qy66sKZH6v7uoWbEOBKGGPU",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/live.js": "sha384-2XkAKt85mrrip+Z8ZGOPh6kOfWh1fw/ADFytkjQssb/mclUdNBpeJJZPUwo7KXQQ",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/repeat.js": "sha384-6n6q2o9NmEOuGTeiBH0t1rc9E8rCHTDt9oAKxJ2/UA6HluHIrmm8vXakTN3DFp84",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/directives/style-map.js": "sha384-ggmcpGwkV/xiokcSex4GieC4UN5DBEn0KAK7Lznfp2jjJFOPuGYneznSZ9aTSKOO",
+          "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js": "sha384-IZzW+Sfdx55gIfvWXINdnp5aNwUifd4IB0ROrRyipc+QWqXXpJhcbmT2+7tx9CCN"
+        }
+      }
+    </script>
+
+    <!-- Antigravity sidecar bridge for iframe communication -->
+    <script src="/preload.js"></script>
+    <script type="module" src="/main.js"></script>
+    <script>
+      // Fallback: if the module bundle fails to initialise within 10 s,
+      // replace the loading shimmer with a recovery message.
+      (() => {
+        setTimeout(() => {
+          if (!window.__sidecarReady) {
+            const wordmark = document.querySelector(".canvas-wordmark");
+            const loadingBar = document.querySelector(".loading-bar");
+            if (wordmark) {
+              wordmark.textContent =
+                "Something went wrong. Try closing and reopening the AlphaEarth Viewer.";
+              wordmark.classList.add("error");
+            }
+            if (loadingBar) {
+              loadingBar.style.display = "none";
+            }
+          }
+        }, 10000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="canvas-root">
+      <div id="canvas">
+        <div class="canvas-placeholder">
+          <div class="canvas-wordmark">AlphaEarth Viewer</div>
+          <div class="loading-bar"></div>
+        </div>
+      </div>
+      <div id="ui-overlay"></div>
+    </div>
+  </body>
+</html>

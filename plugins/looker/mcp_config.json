@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "looker": {
+      "url": "https://${LookerFQDN}/mcp",
+      "oauth": {
+        "clientId": "antigravity"
+      },
+      "variables": [
+        {
+          "name": "LookerFQDN",
+          "title": "Looker Instance FQDN",
+          "description": "The fully qualified domain name of your Looker instance (e.g., mycompany.cloud.looker.com, without https://).",
+          "link": "https://cloud.google.com/looker/docs"
+        }
+      ]
+    }
+  }
+}

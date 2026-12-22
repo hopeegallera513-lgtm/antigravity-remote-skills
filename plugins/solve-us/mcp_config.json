@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "solve": {
+      "serverUrl": "https://api.solveintelligence.com/mcp/",
+      "oauth": {
+        "clientId": "stcl_3c065436-8343-4032-af55-331cbb11a4c3"
+      }
+    }
+  }
+}

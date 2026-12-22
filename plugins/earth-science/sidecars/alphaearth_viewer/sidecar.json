@@ -1,0 +1,25 @@
+{
+  "args": [
+    "dist/server.cjs"
+  ],
+  "command": "node",
+  "description": "Interactive AlphaEarth & Earth Engine geospatial visualizer.",
+  "display_name": "AlphaEarth Viewer",
+  "has_web_ui": true,
+  "restart_policy": "always",
+  "sandbox": {
+    "allowed_http_hosts": [
+      "tile.googleapis.com"
+    ]
+  },
+  "ui_config": {
+    "display_name": "AlphaEarth Viewer",
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/ui.html",
+        "title": "AlphaEarth Viewer"
+      }
+    ]
+  }
+}

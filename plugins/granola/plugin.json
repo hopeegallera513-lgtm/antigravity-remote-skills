@@ -1,0 +1,28 @@
+{
+  "name": "granola",
+  "displayName": "Granola",
+  "version": "1.0.0",
+  "description": "The AI notepad for meetings. Connect to your meeting history and use your conversation context to get things done.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "What did we decide in my meetings this week?",
+    "What action items came out of my last meeting?",
+    "Summarize what my team discussed about this project"
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "meetings",
+    "notes",
+    "decisions",
+    "context",
+    "granola"
+  ],
+  "author": {
+    "name": "Granola",
+    "email": "hey@granola.so",
+    "url": "https://granola.ai"
+  },
+  "homepage": "https://granola.ai",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/granola-inc/granola-plugin"
+}

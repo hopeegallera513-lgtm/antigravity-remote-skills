@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "juro": {
+      "url": "https://integrations.app.juro.com/mcp"
+    }
+  }
+}

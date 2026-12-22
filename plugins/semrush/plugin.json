@@ -1,0 +1,26 @@
+{
+  "name": "semrush",
+  "displayName": "Semrush",
+  "version": "1.0.0",
+  "description": "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Run a technical SEO audit on example.com",
+    "Find keyword ideas for project management software",
+    "Who are the real search competitors of example.com?"
+  ],
+  "category": ["Marketing", "Productivity"],
+  "keywords": ["semrush","seo","keyword-research","backlinks","site-audit","serp","competitor-analysis","ai-visibility","ai-search","traffic-analytics","ppc","marketing"],
+  "author": {
+    "name": "Semrush Inc.",
+    "url": "https://www.semrush.com"
+  },
+  "homepage": "https://developer.semrush.com/api/v4/introduction/semrush-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/semrush/semrush-antigravity-plugin"
+  },
+  "license": "Apache-2.0",
+  "skills": ["./skills"],
+  "mcpServers": "./mcp_config.json"
+}

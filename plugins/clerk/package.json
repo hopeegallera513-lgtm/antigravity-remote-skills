@@ -1,0 +1,28 @@
+{
+  "name": "clerk-skills",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "check": "concurrently \"pnpm:check:*\"",
+    "format:skills": "oxfmt --write \"skills/**/*.md\"",
+    "check:format": "oxfmt --check \"skills/**/*.md\"",
+    "check:docs-links": "node scripts/check-docs-links.mjs",
+    "check:markdown-links": "node scripts/check-markdown-links.mjs",
+    "check:skill-length": "node scripts/check-skill-length.mjs",
+    "check:plugin": "node scripts/check-plugin.mjs",
+    "check:prompt-invariants": "node scripts/check-prompt-invariants.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.5",
+    "mdast-util-to-string": "4.0.0",
+    "oxfmt": "0.77.0",
+    "path-to-regexp": "8.4.2",
+    "remark": "15.0.1",
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.0",
+    "shell-quote": "1.9.0",
+    "unist-util-visit": "5.0.0"
+  },
+  "packageManager": "pnpm@12.11.2+sha512.25a51652a196785af5f28bda6dfe8dc582ebefa4ac1d180221ce1390231c5fb76637822ea4b6e4633ce74acdcb0a77f725af11bad38177fdeddaee818a955cb9"
+}

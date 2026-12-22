@@ -1,0 +1,41 @@
+{
+    "firebase-rules-guard": {
+        "PreToolUse": [
+            {
+                "matcher": "run_command|run_shell_command",
+                "hooks": [
+                    {
+                        "command": "python3 ./python_hooks/run_hook.py ./python_hooks/firebase_rules_deploy_guard.py || exit 0",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ]
+    },
+    "gcloud-command-guard": {
+        "PreToolUse": [
+            {
+                "matcher": "run_command|run_shell_command",
+                "hooks": [
+                    {
+                        "command": "python3 ./python_hooks/run_hook.py ./python_hooks/gcloud_command_guard.py || exit 0",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ]
+    },
+    "gmp-server-key-guard": {
+        "PreToolUse": [
+            {
+                "matcher": "run_command|run_shell_command",
+                "hooks": [
+                    {
+                        "command": "python3 ./python_hooks/run_hook.py ./python_hooks/gmp_server_key_guard.py || exit 0",
+                        "timeout": 30
+                    }
+                ]
+            }
+        ]
+    }
+}

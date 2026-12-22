@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tolstoy",
+  "displayName": "Tolstoy",
+  "version": "1.0.0",
+  "description": "Create images and videos from your store's products, manage your media library and read store analytics with Tolstoy.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find a product in my store and show the images and videos in my Tolstoy library for it",
+    "Ask the Tolstoy Agent to create a new product video for one of my store's products",
+    "Show my store's Tolstoy analytics report"
+  ],
+  "author": {
+    "name": "Tolstoy",
+    "url": "https://www.gotolstoy.com"
+  },
+  "homepage": "https://www.gotolstoy.com/mcp",
+  "repository": "https://github.com/GoTolstoy/mcp",
+  "license": "MIT",
+  "keywords": [
+    "tolstoy",
+    "ecommerce",
+    "shopify",
+    "product images",
+    "video generation",
+    "media library",
+    "shoppable video",
+    "ecommerce analytics",
+    "mcp"
+  ]
+}

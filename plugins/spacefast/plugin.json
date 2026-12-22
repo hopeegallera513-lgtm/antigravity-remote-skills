@@ -1,0 +1,26 @@
+{
+  "name": "spacefast",
+  "version": "0.10.0",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in chat or bring your own work, and publish it with Spacefast.",
+  "author": {
+    "name": "Automattic Inc.",
+    "url": "https://spacefast.com"
+  },
+  "repository": "https://github.com/spacefast/plugins",
+  "license": "MIT",
+  "keywords": [
+    "spacefast",
+    "publish-to-spacefast",
+    "artifact-sharing",
+    "publishing"
+  ],
+  "displayName": "Spacefast",
+  "homepage": "https://spacefast.com",
+  "logo": "assets/logo-padded.svg",
+  "suggestedPrompts": [
+    "Build a website for my project and publish it on Spacefast.",
+    "Publish this dashboard and give me a link to share.",
+    "Update the content and design of my existing Spacefast site."
+  ],
+  "category": "Developer Tools"
+}

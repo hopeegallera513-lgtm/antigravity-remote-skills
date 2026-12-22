@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "comethru",
+  "displayName": "comethru",
+  "version": "1.3.1-agy.37af6d04",
+  "description": "Run your comethru workspace: events, tickets, guests, parties, contacts, messages, conferences, door, venues, promoters and sales reports, within your role.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Which comethru events can I manage, and how are ticket sales going this month?",
+    "Help me create a new comethru event with registration closed. Ask me one question at a time.",
+    "Review my comethru event draft and tell me what is missing before I publish it."
+  ],
+  "author": {
+    "name": "The Garber Company",
+    "url": "https://www.comethru.app"
+  },
+  "homepage": "https://www.comethru.app/connectors",
+  "repository": "https://github.com/The-Garber-Company/comethru-antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "events",
+    "ticketing",
+    "registration",
+    "wallet-passes",
+    "guests",
+    "comethru"
+  ]
+}

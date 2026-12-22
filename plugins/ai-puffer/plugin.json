@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ai-puffer",
+  "displayName": "AI Puffer",
+  "version": "0.1.1",
+  "description": "Manage your WordPress website with AI: create drafts, update WooCommerce products, improve SEO and work with supported page builders.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Use AI Puffer to show an overview of my WordPress website.",
+    "Use AI Puffer to draft a welcome post for my website without publishing it.",
+    "Use AI Puffer to find five products whose descriptions could be improved."
+  ],
+  "author": {
+    "name": "AI Puffer",
+    "url": "https://aipower.org"
+  },
+  "homepage": "https://aipower.org/docs/",
+  "keywords": [
+    "wordpress",
+    "woocommerce",
+    "seo",
+    "website",
+    "content"
+  ],
+  "repository": "https://github.com/aipuffer/antigravity",
+  "license": "MIT"
+}

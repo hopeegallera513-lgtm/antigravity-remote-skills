@@ -1,0 +1,36 @@
+---
+description: "Build and publish websites, edit existing Spaces, manage sharing and domains, and apply saved team standards with Spacefast. Use the installed task skill for the requested workflow."
+globs:
+alwaysApply: false
+---
+
+# Spacefast
+
+Spacefast publishes artifacts to new or existing Spaces.
+When publishing through Spacefast and `.spacefast/` links the current project to a Space, update that Space unless the user asks for a new one.
+A requested team is the destination, not a preference. Resolve that team through the publishing connection in read-only preparation before the first create or publish call. Retain its id for every requested Space. Pass that team explicitly on each create or publish call. Never replace it with a credential's default team or a linked project's team.
+If you cannot resolve the requested team or follow the requested publishing method, warn the user before publishing anything. State which instruction you cannot follow. Do not publish to another team or through another method without the user's explicit approval. Do not publish first and warn afterward. After creation, read the Space and check that its team id matches the requested team before reporting success.
+
+Use the connected Spacefast tools and the task skill that fits the user's request.
+Read [Task skills](references.md) to select it. Follow the connected server's
+instructions and advertised API guide to find each operation, read its contract,
+and call it. Use a named operation tool directly when it is advertised.
+A tool on another server is not part of this connection.
+
+Before creating or editing a page, follow the selected skill's Team Memories and
+Skills preparation. Read full relevant context before preparing changes. Preserve
+unrelated source changes and follow the user's publication intent. A selected
+Space and a working connection do not authorize unrelated changes.
+
+A connection can be narrowed to read-only (`sf mcp --read-only`, or
+`https://mcp.spacefast.com/?access=read`) or to some permission groups (`--groups
+spaces,domains`, or `?groups=spaces,domains`). It then lists only the tools it can
+use. If the task needs a tool it does not list, tell the user which access is
+missing. Without a preset, a call that needs more access asks the user first.
+
+If a capability is unavailable, report the limitation. Do not switch connections
+to retry a denied action. The connected server's schema and returned
+approval flow govern each call.
+
+For large files, follow the connected API guide's Large file uploads workflow.
+Keep upload IDs between calls, complete the upload, then publish its `uploadId`.

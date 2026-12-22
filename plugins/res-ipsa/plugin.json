@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "res-ipsa",
+  "displayName": "Res Ipsa",
+  "version": "1.0.0-agy.19283be6",
+  "description": "Research and note up New Zealand case law and legislation, read judgment text, and search persuasive England & Wales authority. A Res Ipsa account is required.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find leading New Zealand cases on contractual interpretation and note up the leading authority.",
+    "Note up Hessell v R [2009] NZCA 450 \u2014 what happened on appeal, and which later cases should I read?",
+    "Find New Zealand legislation and cases on propensity evidence under s 43 of the Evidence Act 2006."
+  ],
+  "author": {
+    "name": "Res Ipsa Limited",
+    "email": "support@resipsa.ai",
+    "url": "https://app.resipsa.ai"
+  },
+  "homepage": "https://app.resipsa.ai/docs/connector",
+  "repository": "https://github.com/Res-Ipsa-AI/res-ipsa-antigravity-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "legal",
+    "legal-research",
+    "new-zealand",
+    "case-law",
+    "legislation",
+    "judgments",
+    "note-up",
+    "citations"
+  ]
+}

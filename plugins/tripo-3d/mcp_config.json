@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "tripo": {
+      "serverUrl": "https://openapi-mcp.tripo3d.ai/mcp",
+      "headers": {
+        "X-Tripo-Client": "antigravity",
+        "X-Tripo-Distribution": "antigravity_plugin"
+      }
+    }
+  }
+}

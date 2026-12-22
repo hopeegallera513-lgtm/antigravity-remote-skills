@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "bigdata-com": {
+      "serverUrl": "https://mcp.bigdata.com/",
+      "oauth": {
+        "clientId": "0ST38DHypvea3kjc"
+      }
+    }
+  }
+}

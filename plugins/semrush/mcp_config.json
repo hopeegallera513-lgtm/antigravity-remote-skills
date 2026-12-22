@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mcp": {
+      "serverUrl": "https://mcp.semrush.com/antigravity/v2/mcp"
+    }
+  }
+}

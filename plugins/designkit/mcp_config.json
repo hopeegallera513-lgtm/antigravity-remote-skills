@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "designkit": {
+      "serverUrl": "https://designkitmcp.designkit.com/mcp/antigravity",
+      "timeoutSeconds": 180
+    }
+  }
+}

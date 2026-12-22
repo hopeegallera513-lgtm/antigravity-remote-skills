@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "harvey",
+  "displayName": "Harvey",
+  "version": "1.1.1",
+  "description": "Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project document analysis, and specialized knowledge source research.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "What Vault projects do I have access to in Harvey, and what documents are in them?",
+    "Analyze the contracts in my Vault project and summarize key indemnification and termination clauses.",
+    "List the knowledge sources available in my Harvey workspace and tell me what each one covers."
+  ],
+  "author": {
+    "name": "Harvey",
+    "url": "https://www.harvey.ai"
+  },
+  "homepage": "https://developers.harvey.ai/guides/harvey_mcp",
+  "license": "MIT",
+  "keywords": [
+    "harvey",
+    "legal",
+    "vault",
+    "legal-research",
+    "contract-analysis",
+    "compliance",
+    "mcp"
+  ]
+}

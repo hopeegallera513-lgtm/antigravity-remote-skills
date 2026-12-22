@@ -1,0 +1,34 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "alize",
+  "displayName": "Aliz\u00e9",
+  "version": "1.0.0-agy.e7e1fd29",
+  "description": "Search, read and cite official legislation, case law and regulatory texts from the European Union, Luxembourg, Belgium, Spain and France.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use Aliz\u00e9 to check how Article 5.73 of the Belgian Civil Code defines good faith in the performance of a contract.",
+    "Use Aliz\u00e9 to find when the ePrivacy Directive 2002/58/EC allows cookies to be stored on a user's device.",
+    "Use Aliz\u00e9 to find the ordinary deadline to appeal a civil judgment in Luxembourg."
+  ],
+  "author": {
+    "name": "Aliz\u00e9",
+    "url": "https://alize.eu"
+  },
+  "homepage": "https://alize.eu",
+  "repository": "https://github.com/alize-eu/alize-antigravity-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "legal",
+    "law",
+    "legal-research",
+    "legislation",
+    "case-law",
+    "regulation",
+    "compliance",
+    "european-union",
+    "luxembourg",
+    "belgium",
+    "spain",
+    "france"
+  ]
+}

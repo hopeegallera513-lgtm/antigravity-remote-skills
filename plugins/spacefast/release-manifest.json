@@ -1,0 +1,144 @@
+{
+  "generatedAt": "2026-11-20T11:13:07.000Z",
+  "version": "0.10.0",
+  "packageManager": "pnpm@11.22.0",
+  "publicRepoRoot": ".",
+  "marketplaces": {
+    "claudeCode": ".claude-plugin/marketplace.json",
+    "codex": ".agents/plugins/marketplace.json",
+    "cursor": ".cursor-plugin/marketplace.json",
+    "skills": "skills/spacefast/SKILL.md"
+  },
+  "serverJson": "server.json",
+  "plugins": [
+    {
+      "name": "codex",
+      "archive": "codex.tgz",
+      "source": "codex"
+    },
+    {
+      "name": "claude-code",
+      "archive": "claude-code.tgz",
+      "source": "claude-code"
+    },
+    {
+      "name": "claude-desktop",
+      "archive": "claude-desktop.tgz",
+      "source": "claude-desktop"
+    },
+    {
+      "name": "cursor",
+      "archive": "cursor.tgz",
+      "source": "cursor"
+    }
+  ],
+  "archives": [
+    "spacefast-plugins.tgz",
+    "spacefast-plugins.zip"
+  ],
+  "checksums": {
+    ".cursor-plugin/marketplace.json": "b72b2117031b0bb736ed1bcec9aa7b73a8c5f56162adfd5efbe3cdea51f40efd",
+    "claude-code.tgz": "dce444eb65711a0147b641dd9e210e0634e74275e55a04f169d33d89c1b3f602",
+    "claude-desktop.tgz": "c1f24d40a046d2f7212fbd3c2dad2989bf599f3328375f41716780df3be26fea",
+    "codex.tgz": "d2f100dbc100d42fc490605a6e8ea6a39ac7f465eae3518c52fff05987161df4",
+    "cursor.tgz": "f84c87ae4c803acd45b239788e1157f0d26eaad440452f6780a828353d624312",
+    "spacefast-plugins.tgz": "b364391910710164d4fdc47963e2327ee5e021e5a26cd3d460a09efb0edb7be4",
+    "spacefast-plugins.zip": "3a424051350bc91c46a6e26f6081e1ea30b9401aab6058d421e54edba9799477",
+    "spacefast.mcpb": "35963020e0a52ef5cfcbeb41d8d614ca790c3560b2cffb60bec30466a7c6cc0e"
+  },
+  "releaseCommands": [
+    "bun run generate:agent-artifacts",
+    "bun run plugins:package"
+  ],
+  "mcpb": {
+    "path": "spacefast.mcpb",
+    "sha256": "35963020e0a52ef5cfcbeb41d8d614ca790c3560b2cffb60bec30466a7c6cc0e"
+  },
+  "provenance": {
+    "sourceSha": "6e6aaa55e82c26ae5ae77654cb268c4eace06ceb",
+    "pluginsSha": "{{PLUGINS_SHA}}"
+  },
+  "marketplace": {
+    "submissionIndex": "marketplace/submission-index.json",
+    "artifacts": [
+      ".agents/plugins/marketplace.json",
+      ".antigravity-plugin/plugin.json",
+      ".claude-plugin/plugin.json",
+      ".codex-plugin/plugin.json",
+      ".cursor-plugin/plugin.json",
+      ".factory-plugin/plugin.json",
+      ".grok-plugin/plugin.json",
+      ".kimi-plugin/plugin.json",
+      ".mcp.json",
+      ".plugin/marketplace.json",
+      ".plugin/plugin.json",
+      "GEMINI.md",
+      "LICENSE",
+      "PROVENANCE.json",
+      "assets/logo-400.png",
+      "assets/logo-padded.svg",
+      "assets/logo.png",
+      "assets/logo.svg",
+      "assets/publish-workflow.png",
+      "gemini-extension.json",
+      "glama.json",
+      "marketplace/submission-index.json",
+      "marketplace/submissions/anthropic/RUNBOOK.md",
+      "marketplace/submissions/anthropic/entry.json",
+      "marketplace/submissions/awesome-copilot/RUNBOOK.md",
+      "marketplace/submissions/awesome-copilot/entry.json",
+      "marketplace/submissions/clawhub/RUNBOOK.md",
+      "marketplace/submissions/clawhub/entry.json",
+      "marketplace/submissions/cline/RUNBOOK.md",
+      "marketplace/submissions/cline/entry.json",
+      "marketplace/submissions/cline/registry/mcps/spacefast/entry.json",
+      "marketplace/submissions/codebuddy/RUNBOOK.md",
+      "marketplace/submissions/codebuddy/entry.json",
+      "marketplace/submissions/cursor/RUNBOOK.md",
+      "marketplace/submissions/cursor/entry.json",
+      "marketplace/submissions/docker/RUNBOOK.md",
+      "marketplace/submissions/docker/entry.json",
+      "marketplace/submissions/docker/servers/spacefast/readme.md",
+      "marketplace/submissions/docker/servers/spacefast/server.yaml",
+      "marketplace/submissions/docker/servers/spacefast/tools.json",
+      "marketplace/submissions/gemini/RUNBOOK.md",
+      "marketplace/submissions/gemini/entry.json",
+      "marketplace/submissions/glama/RUNBOOK.md",
+      "marketplace/submissions/glama/entry.json",
+      "marketplace/submissions/goose/RUNBOOK.md",
+      "marketplace/submissions/goose/entry.json",
+      "marketplace/submissions/grok/.grok-plugin/spacefast-entry.json",
+      "marketplace/submissions/grok/RUNBOOK.md",
+      "marketplace/submissions/grok/entry.json",
+      "marketplace/submissions/hermes/RUNBOOK.md",
+      "marketplace/submissions/hermes/entry.json",
+      "marketplace/submissions/hermes/optional-mcps/spacefast/manifest.yaml",
+      "marketplace/submissions/kilo/RUNBOOK.md",
+      "marketplace/submissions/kilo/entry.json",
+      "marketplace/submissions/kilo/mcps/spacefast/MCP.yaml",
+      "marketplace/submissions/kilo/skills/spacefast/SKILL.md",
+      "marketplace/submissions/kilo/skills/spacefast/agents/openai.yaml",
+      "marketplace/submissions/kilo/skills/spacefast/references.md",
+      "marketplace/submissions/kimi/RUNBOOK.md",
+      "marketplace/submissions/kimi/entry.json",
+      "marketplace/submissions/kimi/plugins/marketplace.spacefast.json",
+      "marketplace/submissions/official-mcp-registry/RUNBOOK.md",
+      "marketplace/submissions/official-mcp-registry/entry.json",
+      "marketplace/submissions/openai/RUNBOOK.md",
+      "marketplace/submissions/openai/entry.json",
+      "marketplace/submissions/opencode/RUNBOOK.md",
+      "marketplace/submissions/opencode/entry.json",
+      "marketplace/submissions/qoder/RUNBOOK.md",
+      "marketplace/submissions/qoder/entry.json",
+      "marketplace/submissions/skillhub/RUNBOOK.md",
+      "marketplace/submissions/skillhub/entry.json",
+      "marketplace/submissions/skills-sh/RUNBOOK.md",
+      "marketplace/submissions/skills-sh/entry.json",
+      "marketplace/submissions/smithery/RUNBOOK.md",
+      "marketplace/submissions/smithery/entry.json",
+      "mcp.json",
+      "mcp_config.json",
+      "plugin.json"
+    ]
+  }
+}

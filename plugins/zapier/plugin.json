@@ -1,0 +1,44 @@
+{
+  "name": "zapier",
+  "displayName": "Zapier",
+  "version": "1.2.0-agy.8889deaf",
+  "description": "Automate workflows across 10,000+ apps. Run one-off actions or build automations for YouTube, Instagram, Gmail, Facebook Pages, LinkedIn, Slack, Pinterest.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Upload this video to YouTube with a title and description.",
+    "Post this image to our Instagram business account.",
+    "Find unread Gmail messages from clients and draft replies."
+  ],
+  "category": "Productivity",
+  "keywords": [
+    "zapier",
+    "mcp",
+    "model-context-protocol",
+    "automation",
+    "integrations",
+    "workflow",
+    "ai-actions",
+    "api",
+    "no-code",
+    "ai-tools",
+    "productivity",
+    "youtube",
+    "instagram",
+    "gmail",
+    "facebook-pages",
+    "linkedin",
+    "slack",
+    "pinterest"
+  ],
+  "author": {
+    "name": "Zapier",
+    "email": "support@zapier.com",
+    "url": "https://zapier.com"
+  },
+  "homepage": "https://docs.zapier.com/mcp/home",
+  "repository": "https://github.com/zapier/zapier-mcp",
+  "license": "MIT",
+  "skills": [
+    "./skills"
+  ]
+}

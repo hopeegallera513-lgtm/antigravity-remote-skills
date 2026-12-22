@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ZohoMCP": {
+      "serverUrl": "https://crm.zohomcp.com/mcp/message"
+    }
+  }
+}

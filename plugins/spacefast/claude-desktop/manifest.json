@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.2",
+  "name": "spacefast",
+  "display_name": "Spacefast",
+  "version": "0.10.0",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.",
+  "long_description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.\n\nKeep improving it through chat. Change the content or design, share a preview, choose who can open it, connect your own domain, or restore an earlier version.\n\nConnect your Spacefast account to publish and manage your team’s Spaces.",
+  "author": {
+    "name": "Automattic Inc.",
+    "url": "https://spacefast.com",
+    "email": "hello@spacefast.com"
+  },
+  "homepage": "https://spacefast.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/spacefast/plugins"
+  },
+  "icon": "assets/logo.png",
+  "license": "MIT",
+  "keywords": ["spacefast", "publish-to-spacefast", "artifact-sharing", "publishing"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
+}

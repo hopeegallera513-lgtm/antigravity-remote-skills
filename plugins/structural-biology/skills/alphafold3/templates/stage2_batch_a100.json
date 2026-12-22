@@ -1,0 +1,64 @@
+{
+  "labels": {
+    "agy-skill": "alphafold3",
+    "agy-run": "<RUN_ID>"
+  },
+  "taskGroups": [
+    {
+      "taskCount": 1,
+      "parallelism": 1,
+      "taskSpec": {
+        "maxRetryCount": 0,
+        "maxRunDuration": "<STAGE2_SECONDS>s",
+        "computeResource": {
+          "cpuMilli": 12000,
+          "memoryMib": 85000
+        },
+        "runnables": [
+          {
+            "container": {
+              "imageUri": "europe-docker.pkg.dev/gdm-science-skills/alphafold3/af3-gpu@sha256:6c8ae2ac9abd72672393365271fab1fdc8ec98c626e47064bb8d6c4aff1806aa",
+              "commands": [
+                "python3",
+                "/workspace/predict.py",
+                "<DATA_JSON_URI>"
+              ]
+            },
+            "environment": {
+              "variables": {
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+                "TF_FORCE_UNIFIED_MEMORY": "true",
+                "XLA_CLIENT_MEM_FRACTION": "3.2"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "allocationPolicy": {
+    "location": {
+      "allowedLocations": [
+        "regions/<REGION>"
+      ]
+    },
+    "instances": [
+      {
+        "installGpuDrivers": true,
+        "policy": {
+          "machineType": "a2-highgpu-1g",
+          "provisioningModel": "<PROVISIONING_MODEL>",
+          "accelerators": [
+            {
+              "type": "nvidia-tesla-a100",
+              "count": 1
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "logsPolicy": {
+    "destination": "CLOUD_LOGGING"
+  }
+}

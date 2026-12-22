@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <style>
+    .fg { fill: #141414; }
+    @media (prefers-color-scheme: dark) {
+      .fg { fill: #ffffff; }
+    }
+  </style>
+  <path class="fg" d="M40 65H269L203 135V260H397V135L331 65H560L493 135V465L560 535H331L397 465V343H203V465L269 535H40L107 465V135L40 65Z"/>
+</svg>

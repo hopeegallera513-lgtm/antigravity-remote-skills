@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curated Dataset Viewer</title>
+
+    <!-- Shared icon font: must match ui/shared/frontend/icon-font.json
+         (checked by import_map_test). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
+    />
+
+    <!-- Shared sidecar theme (variables, layout, dark mode, status badges) -->
+    <link rel="stylesheet" href="/shell.css" />
+
+    <style>
+      /*
+       * Colours come from the shared --agys-* tokens in shell.css; the
+       * viewer runner keys them off the host theme on <body>.
+       */
+      :root {
+        --cdv-read-max: 800px;
+        --cdv-radius-pill: 999px;
+      }
+      :root,
+      [data-theme] {
+        --cdv-row-line: color-mix(in srgb, var(--agys-rule) 55%, transparent);
+        --cdv-target-cell: color-mix(
+          in srgb,
+          var(--agys-accent) 28%,
+          transparent
+        );
+        --cdv-tok-tag: var(--agys-accent-ink);
+        --cdv-tok-attr: color-mix(in srgb, var(--agys-warn) 75%, var(--agys-ink));
+        --cdv-tok-val: color-mix(in srgb, var(--agys-ok) 80%, var(--agys-ink));
+        --cdv-tok-comment: var(--agys-ink-soft);
+      }
+    </style>
+
+    <!-- Import map for externalized packages (checked by
+         ui/shared/backend/tests/import_map_test.ts). "@lit/reactive-element" is
+         the exact URL that lit@3.3.3 imports, and "@lit/task" imports it
+         through this map, so the page loads one ReactiveElement module.
+         "safevalues" and "safevalues/dom" use the same jsDelivr dist/mjs build
+         so both share one module instance (esm.sh splits them and breaks the
+         private brand check). -->
+    <script type="importmap">
+      {
+        "imports": {
+          "lit": "https://cdn.jsdelivr.net/npm/lit@3.3.3/index.js",
+          "lit/decorators": "https://cdn.jsdelivr.net/npm/lit@3.3.3/decorators.js",
+          "lit/": "https://cdn.jsdelivr.net/npm/lit@3.3.3/",
+          "lit-html": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/lit-html.js",
+          "lit-html/": "https://cdn.jsdelivr.net/npm/lit-html@3.3.3/",
+          "lit-element": "https://cdn.jsdelivr.net/npm/lit-element@4.2.2/index.js",
+          "lit-element/": "https://cdn.jsdelivr.net/npm/lit-element@4.2.2/",
+          "@lit/reactive-element": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/reactive-element.js",
+          "@lit/reactive-element/": "https://cdn.jsdelivr.net/npm/@lit/reactive-element@2.1.2/",
+          "@lit/context": "https://cdn.jsdelivr.net/npm/@lit/context@1.1.6/index.js",
+          "@lit/task": "https://cdn.jsdelivr.net/npm/@lit/task@1.0.2/index.js",
+          "@tanstack/store": "https://esm.sh/@tanstack/store@0.11.1",
+          "@tanstack/lit-store": "https://esm.sh/@tanstack/lit-store@0.14.1?external=lit,@tanstack/store",
+          "@tanstack/lit-table": "https://esm.sh/@tanstack/lit-table@9.2.4?external=lit,@lit/context,@tanstack/lit-store,@tanstack/store",
+          "@tanstack/lit-virtual": "https://esm.sh/@tanstack/lit-virtual@3.14.2",
+          "pdfjs": "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js/+esm",
+          "markdown-it": "https://cdn.jsdelivr.net/npm/markdown-it@14.1.0/+esm",
+          "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs",
+          "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
+          "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as pdfjs from 'pdfjs';
+      const lib = pdfjs.default || pdfjs;
+      window.pdfjsLib = lib;
+      lib.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.worker.min.js';
+
+      import markdownit from 'markdown-it';
+      window.markdownit = markdownit.default || markdownit;
+    </script>
+
+    <!-- Antigravity sidecar bridge for iframe communication -->
+    <script src="/preload.js"></script>
+    <script type="module" src="/main.js"></script>
+    <script>
+      // Fallback: if the module bundle fails to initialise within 10 s,
+      // replace the loading shimmer with a recovery message.
+      (() => {
+        setTimeout(() => {
+          if (!window.__sidecarReady) {
+            const wordmark = document.querySelector(".canvas-wordmark");
+            const loadingBar = document.querySelector(".loading-bar");
+            if (wordmark) {
+              wordmark.textContent =
+                "Something went wrong. Try closing and reopening the Curated Dataset Viewer.";
+              wordmark.classList.add("error");
+            }
+            if (loadingBar) {
+              loadingBar.style.display = "none";
+            }
+          }
+        }, 10000);
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="canvas-root">
+      <div id="canvas">
+        <div class="canvas-placeholder">
+          <div class="canvas-wordmark">Curated Dataset Viewer</div>
+          <div class="loading-bar"></div>
+        </div>
+      </div>
+      <div id="ui-overlay"></div>
+    </div>
+  </body>
+</html>

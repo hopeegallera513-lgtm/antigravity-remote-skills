@@ -1,0 +1,26 @@
+{
+  "$schema": "../../../schemas/mcp.schema.json",
+  "id": "spacefast",
+  "type": "mcp",
+  "name": "Spacefast",
+  "tagline": "Publish files and folders to permanent Spacefast URLs.",
+  "description": "Turn an idea into a website, dashboard, report, or small web tool you can share. Build it in your conversation, or bring something you already made, and publish it with Spacefast.",
+  "author": {
+    "name": "Automattic Inc.",
+    "url": "https://spacefast.com"
+  },
+  "tags": [
+    "software"
+  ],
+  "install": {
+    "args": [
+      "spacefast",
+      "--transport",
+      "http",
+      "https://mcp.spacefast.com"
+    ]
+  },
+  "homepage": "https://spacefast.com/setup/cline",
+  "repo": "https://github.com/spacefast/plugins",
+  "license": "MIT"
+}

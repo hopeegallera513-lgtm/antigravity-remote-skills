@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "citations_viewer_mcp": {
+      "args": [
+        "sidecars/citations_viewer/dist/mcp_entry.cjs"
+      ],
+      "command": "node"
+    },
+    "dataset_viewer": {
+      "args": [
+        "sidecars/curated_dataset_viewer/dist/mcp_entry.cjs"
+      ],
+      "command": "node"
+    }
+  }
+}

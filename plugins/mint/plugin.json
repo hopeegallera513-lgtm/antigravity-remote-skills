@@ -1,0 +1,26 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mint",
+  "displayName": "Mint",
+  "version": "0.1.2-agy.2c36d366",
+  "description": "Create 3D models, worlds, materials, and asset packs from Antigravity. Inspect your Mint projects and retrieve finished assets, including GLB models.",
+  "logo": "assets/mint.png",
+  "author": {
+    "name": "Mint",
+    "url": "https://mint.gg"
+  },
+  "homepage": "https://mint.gg/guides/connect-mint-to-antigravity",
+  "license": "MIT",
+  "keywords": [
+    "3d",
+    "models",
+    "glb",
+    "three-js"
+  ],
+  "suggestedPrompts": [
+    "List my active Mint projects without creating a new one.",
+    "Show my most recent Mint models and their current statuses.",
+    "Find the GLB download for a completed model in my Mint account."
+  ],
+  "repository": "https://github.com/mintdotgg/mint-antigravity-plugin"
+}

@@ -1,0 +1,51 @@
+{
+  "labels": {
+    "agy-skill": "alphafold3",
+    "agy-run": "<RUN_ID>"
+  },
+  "taskGroups": [
+    {
+      "taskCount": 1,
+      "parallelism": 1,
+      "taskSpec": {
+        "maxRetryCount": 0,
+        "maxRunDuration": "<STAGE1_SECONDS>s",
+        "computeResource": {
+          "cpuMilli": 80000,
+          "memoryMib": 655360
+        },
+        "runnables": [
+          {
+            "container": {
+              "imageUri": "europe-docker.pkg.dev/gdm-science-skills/alphafold3/af3-jackhmmer-bench@sha256:773dc4f3129fa61f4c10954cbceeae82edb8358ad79916a2708e604e84d28a90",
+              "commands": [
+                "python3",
+                "/workspace/search.py",
+                "gs://<BUCKET>/<RUN_PREFIX>/fold_input.json"
+              ],
+              "options": "--shm-size=480g"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "allocationPolicy": {
+    "location": {
+      "allowedLocations": [
+        "regions/<REGION>"
+      ]
+    },
+    "instances": [
+      {
+        "policy": {
+          "machineType": "n2-highmem-80",
+          "provisioningModel": "<PROVISIONING_MODEL>"
+        }
+      }
+    ]
+  },
+  "logsPolicy": {
+    "destination": "CLOUD_LOGGING"
+  }
+}

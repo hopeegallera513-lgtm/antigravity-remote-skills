@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "boardwise",
+  "displayName": "BoardWise",
+  "description": "General guidance for licensed professionals facing licensing-board complaints, investigations, CE audits, deadlines and next steps. Not legal advice.",
+  "version": "0.1.1-agy.3c72cacf",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "I got a letter from my state nursing board. What does it mean?",
+    "Find the deadlines in this board notice.",
+    "What documents do I need for a CE audit?"
+  ],
+  "author": {
+    "name": "BoardWise",
+    "email": "support@boardwise.online",
+    "url": "https://boardwise.online"
+  },
+  "homepage": "https://boardwise.online/mcp",
+  "repository": "https://github.com/boardwiseonline/boardwise-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "licensing board",
+    "professional license",
+    "board complaint",
+    "CE audit",
+    "nursing",
+    "healthcare compliance"
+  ]
+}

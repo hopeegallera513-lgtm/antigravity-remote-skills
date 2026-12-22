@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "dynatrace": {
+      "serverUrl": "${DT_ENVIRONMENT}/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp",
+      "headers": {
+        "Authorization": "Bearer ${DT_PLATFORM_TOKEN}",
+        "Dt-External-Source": "dynatrace-for-ai/10.0.0"
+      },
+      "variables": [
+        {
+          "name": "DT_ENVIRONMENT",
+          "title": "Dynatrace Environment URL",
+          "description": "Your Dynatrace environment URL, including https:// and without a trailing slash, e.g. https://abc12345.apps.dynatrace.com",
+          "link": "https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server"
+        },
+        {
+          "name": "DT_PLATFORM_TOKEN",
+          "title": "Dynatrace Platform Token",
+          "description": "A Dynatrace platform token with the MCP gateway scopes.",
+          "link": "https://docs.dynatrace.com/docs/shortlink/dynatrace-mcp-server"
+        }
+      ]
+    }
+  }
+}

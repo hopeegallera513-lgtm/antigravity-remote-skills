@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "structure_viewer": {
+      "args": [
+        "sidecars/biomolecular_structure_viewer/dist/mcp_entry.cjs"
+      ],
+      "command": "agy-node"
+    }
+  }
+}

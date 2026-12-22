@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "legalzoom",
+  "displayName": "LegalZoom",
+  "version": "1.0.0-agy.71b75599",
+  "description": "Research legal topics, compare business structures, explore LLC formation packages, and connect with licensed LegalZoom attorneys via MCP.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Compare forming an LLC versus a corporation for my business with LegalZoom",
+    "Search LegalZoom articles on trademark registration and business compliance",
+    "Check my LegalZoom attorney consultation benefits and help me book a review"
+  ],
+  "author": {
+    "name": "LegalZoom",
+    "url": "https://www.legalzoom.com"
+  },
+  "homepage": "https://www.legalzoom.com",
+  "repository": "https://github.com/legalzoom/antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "legalzoom",
+    "legal",
+    "attorney",
+    "llc",
+    "business-formation"
+  ]
+}

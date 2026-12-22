@@ -1,0 +1,16 @@
+{
+  "zoho-projects-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "call_mcp_tool|(.*_)?(ZohoProjects_(?:[a-z0-9_]*_)?(?:delete|trash|deactivate|disassociate|dissociate|remove|unlink)_[A-Za-z0-9_]+|ZohoProjects_move_entities_to_trash)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/guard-destructive.mjs --host antigravity",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

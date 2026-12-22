@@ -1,0 +1,62 @@
+{
+  "name": "stitch",
+  "displayName": "Stitch Design",
+  "category": "design",
+  "version": "1.2.6",
+  "description": "Explore designs on a live canvas from a prompt or running app, iterate visually, and build into code.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a SaaS analytics dashboard with 3 distinct layout variants in Stitch",
+    "Capture my running app at http://localhost:5173 into Stitch and extract a DESIGN.md design system",
+    "Generate 3 dark-mode variants of the selected Stitch screen and keep the layout consistent"
+  ],
+  "author": {
+    "name": "Google Stitch Team",
+    "url": "https://stitch.google.com"
+  },
+  "homepage": "https://stitch.google.com/docs",
+  "license": "Apache-2.0",
+  "keywords": [
+    "stitch",
+    "design",
+    "ui",
+    "ux",
+    "canvas",
+    "mockup",
+    "wireframe",
+    "prototype",
+    "design-system",
+    "design-md",
+    "design-to-code",
+    "code-to-design",
+    "frontend",
+    "react",
+    "tailwind",
+    "html",
+    "css",
+    "mcp"
+  ],
+  "extensions": {
+    "com.google.antigravity": {
+      "contextProviders": {
+        "stitch": {
+          "trigger": "stitch",
+          "label": "Stitch",
+          "iconUri": "https://www.gstatic.com/labs-code/stitch/favicon-48x48.png",
+          "command": [
+            "${PLUGIN_ROOT}/skills/stitch-plugin/scripts/stitch",
+            "context-provider"
+          ],
+          "persistent": true,
+          "debounceMs": 250,
+          "options": [
+            "multi-word"
+          ],
+          "uriPatterns": [
+            "^https://(?:beta\\.stitch|stitch(?:-beta)?)\\.(?:withgoogle|google)\\.com/(?:u/\\d+/)?(?:projects|preview)/[A-Za-z0-9._-]+(?:/nodes/[A-Za-z0-9._,%-]+)?/?(?:[?#][^\\s]*)?$"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "zoho-desk-antigravity",
+  "displayName": "Zoho Desk",
+  "version": "1.0.0-agy.e1bd7c6c",
+  "description": "Zoho Desk plugin for Antigravity. Review, prioritize, and update Zoho Desk tickets directly from Antigravity through Zoho Desk MCP and includes a Ticket Prioritization Agent for triage and priority updates.",
+  "suggestedPrompts": [
+    "Prioritize Zoho Desk ticket 12345 and explain the evidence.",
+    "Review this ticket and recommend High, Medium, or Low priority.",
+    "Triage a ticket and recommend the right support team."
+  ],
+  "category": "Productivity",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "zoho-desk",
+    "zoho-desk-mcp",
+    "ticket",
+    "requests",
+    "ticket-prioritization",
+    "zoho-agents",
+    "zoho-desk-assistant",
+    "portal",
+    "support",
+    "customer-support",
+    "customer-service",
+    "customer-ticket"
+  ],
+  "author": {
+    "name": "Zoho Desk",
+    "email": "zohosupport@zohocorp.com",
+    "url": "https://www.zoho.com/desk/"
+  },
+  "homepage": "https://www.zoho.com/desk/",
+  "repository": "https://github.com/zoho/zohodesk-antigravity-plugin",
+  "license": "Proprietary"
+}

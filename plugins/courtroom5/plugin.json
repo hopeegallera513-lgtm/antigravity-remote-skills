@@ -1,0 +1,19 @@
+{
+  "name": "courtroom5",
+  "displayName": "Courtroom5",
+  "version": "0.1.1",
+  "description": "Civil legal guidance for people handling a U.S. court case without a lawyer: assess a case, find procedural deadlines, and get next steps.",
+  "author": {
+    "name": "Courtroom5",
+    "url": "https://courtroom5.com"
+  },
+  "homepage": "https://courtroom5.com",
+  "logo": "assets/logo.png",
+  "category": "Legal",
+  "keywords": ["legal", "civil litigation", "pro se", "self-represented", "court deadlines"],
+  "suggestedPrompts": [
+    "My landlord in North Carolina kept my whole security deposit after I moved out. Do I have a case?",
+    "I was served with a debt collection lawsuit in North Carolina on November 10. How long do I have to respond?",
+    "I filed my answer in a small claims case in Florida. What should I do next?"
+  ]
+}

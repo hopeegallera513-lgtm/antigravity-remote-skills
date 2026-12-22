@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deep Review — Interactive Comments</title>
+    <style>
+      :root {
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --surface-muted: #f1f3f4;
+        --border: #dadce0;
+        --text: #202124;
+        --text-muted: #5f6368;
+        --primary: #1a73e8;
+        --primary-soft: #e8f0fe;
+        --critical-bg: #fce8e6;
+        --critical-fg: #a50e0e;
+        --major-bg: #fef7e0;
+        --major-fg: #b06000;
+        --minor-bg: #e8f0fe;
+        --minor-fg: #174ea6;
+        --suggestion-bg: #e6f4ea;
+        --suggestion-fg: #137333;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121316;
+          --surface: #1e2025;
+          --surface-muted: #282b32;
+          --border: #3c4043;
+          --text: #e8eaed;
+          --text-muted: #9aa0a6;
+          --primary: #8ab4f8;
+          --primary-soft: rgba(138, 180, 248, 0.15);
+          --critical-bg: rgba(242, 139, 130, 0.16);
+          --critical-fg: #f28b82;
+          --major-bg: rgba(253, 214, 99, 0.16);
+          --major-fg: #fdd663;
+          --minor-bg: rgba(138, 180, 248, 0.16);
+          --minor-fg: #8ab4f8;
+          --suggestion-bg: rgba(129, 201, 149, 0.16);
+          --suggestion-fg: #81c995;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Google Sans', system-ui, -apple-system, Roboto, sans-serif;
+        line-height: 1.5;
+        margin: 0;
+        padding: 20px;
+      }
+
+      .container {
+        margin: 0 auto;
+        max-width: 960px;
+      }
+
+      header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 16px;
+        padding: 18px 20px;
+      }
+
+      h1 {
+        font-size: 18px;
+        margin: 0 0 6px;
+      }
+
+      .meta {
+        color: var(--text-muted);
+        font-size: 13px;
+        margin: 0 0 14px;
+      }
+
+      .toolbar {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .search-input {
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--text);
+        flex: 1 1 220px;
+        font-size: 13px;
+        padding: 7px 10px;
+      }
+
+      .chip {
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 5px 12px;
+      }
+
+      .chip.active {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .toggle-label {
+        align-items: center;
+        color: var(--text-muted);
+        display: inline-flex;
+        font-size: 12px;
+        gap: 6px;
+        margin-left: auto;
+      }
+
+      .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+
+      .card.dismissed {
+        opacity: 0.65;
+      }
+
+      .card-top {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .badge {
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        padding: 2px 9px;
+        text-transform: uppercase;
+      }
+
+      .sev-CRITICAL {
+        background: var(--critical-bg);
+        color: var(--critical-fg);
+      }
+      .sev-MAJOR {
+        background: var(--major-bg);
+        color: var(--major-fg);
+      }
+      .sev-MINOR {
+        background: var(--minor-bg);
+        color: var(--minor-fg);
+      }
+      .sev-SUGGESTION,
+      .sev-SEVERITY_UNSPECIFIED {
+        background: var(--suggestion-bg);
+        color: var(--suggestion-fg);
+      }
+
+      .loc-pill {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .dismissed-pill {
+        background: var(--surface-muted);
+        border-radius: 999px;
+        color: var(--text-muted);
+        font-size: 11px;
+        padding: 2px 8px;
+      }
+
+      .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 8px;
+      }
+
+      .quote {
+        background: var(--surface-muted);
+        border-left: 3px solid var(--primary);
+        border-radius: 4px;
+        font-size: 13px;
+        margin: 0 0 10px;
+        padding: 8px 10px;
+      }
+
+      .body {
+        font-size: 14px;
+        margin: 0 0 10px;
+        white-space: pre-wrap;
+      }
+
+      .block-box {
+        background: var(--surface-muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-top: 10px;
+        padding: 10px 12px;
+      }
+
+      .block-header {
+        align-items: center;
+        display: flex;
+        font-size: 12px;
+        font-weight: 600;
+        justify-content: space-between;
+        margin-bottom: 6px;
+      }
+
+      pre {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        margin: 0;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .copy-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        cursor: pointer;
+        font-size: 11px;
+        padding: 3px 8px;
+      }
+
+      .empty {
+        color: var(--text-muted);
+        padding: 32px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1 id="doc-title">Deep Review Comments</h1>
+        <p class="meta" id="doc-meta"></p>
+        <div class="toolbar">
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Filter comments by summary, quote, or body..."
+          />
+          <button type="button" class="chip active" data-filter="ALL">All</button>
+          <button type="button" class="chip" data-filter="CRITICAL">Critical</button>
+          <button type="button" class="chip" data-filter="MAJOR">Major</button>
+          <button type="button" class="chip" data-filter="MINOR">Minor</button>
+          <button type="button" class="chip" data-filter="SUGGESTION">Suggestions</button>
+          <button type="button" class="chip" data-filter="CITATIONS">Citations</button>
+          <label class="toggle-label">
+            <input id="show-dismissed" type="checkbox" />
+            Show dismissed
+          </label>
+        </div>
+      </header>
+      <main id="cards" class="cards"></main>
+    </div>
+
+    <script id="deep-review-data" type="application/json">{"document":{"display_name":"Sample Manuscript.pdf","page_count":0},"review":{"total_comments":0,"active_comments":0,"dismissed_comments":0},"comments":[]}</script>
+    <script>
+      const DEFAULT_PAYLOAD = {
+        document: {display_name: 'Sample Manuscript.pdf', page_count: 0},
+        review: {total_comments: 0, active_comments: 0, dismissed_comments: 0},
+        comments: [],
+      };
+
+      function loadPayload() {
+        const el = document.getElementById('deep-review-data');
+        if (!el || !el.textContent || !el.textContent.trim()) {
+          return {payload: DEFAULT_PAYLOAD, error: null};
+        }
+        try {
+          const parsed = JSON.parse(el.textContent);
+          if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            return {
+              payload: null,
+              error: 'Could not load review comments: embedded payload must be a JSON object.',
+            };
+          }
+          return {payload: parsed, error: null};
+        } catch {
+          return {
+            payload: null,
+            error: 'Could not load review comments: embedded payload is not valid JSON.',
+          };
+        }
+      }
+
+      const {payload: PAYLOAD, error: PAYLOAD_ERROR} = loadPayload();
+
+      const state = {filter: 'ALL', query: '', showDismissed: false};
+
+      function isPositiveInt(value) {
+        return Number.isInteger(value) && value > 0;
+      }
+
+      function formatLocation(loc) {
+        if (!loc) return 'General';
+        if (loc.kind === 'pdf') {
+          return isPositiveInt(loc.page_number) ? `Page ${loc.page_number}` : 'PDF';
+        }
+        if (loc.kind === 'text') {
+          const hasFirst = isPositiveInt(loc.first_line);
+          const hasLast = isPositiveInt(loc.last_line);
+          if (hasFirst && hasLast && loc.last_line > loc.first_line) {
+            return `Lines ${loc.first_line}–${loc.last_line}`;
+          }
+          if (hasFirst) return `Line ${loc.first_line}`;
+          if (hasLast) return `Line ${loc.last_line}`;
+          return 'Text';
+        }
+        return 'General';
+      }
+
+      function fallbackCopyText(text) {
+        if (!document.body || typeof document.execCommand !== 'function') {
+          return false;
+        }
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      function createCopyButton(text) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy';
+        let resetTimer = null;
+        const scheduleReset = () => {
+          if (resetTimer !== null) clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            btn.textContent = 'Copy';
+            resetTimer = null;
+          }, 1500);
+        };
+        btn.addEventListener('click', async () => {
+          let copied = false;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(text);
+              copied = true;
+            }
+          } catch {
+            copied = false;
+          }
+          if (!copied) {
+            copied = fallbackCopyText(text);
+          }
+          btn.textContent = copied ? 'Copied' : 'Copy failed';
+          scheduleReset();
+        });
+        return btn;
+      }
+
+      function render() {
+        const container = document.getElementById('cards');
+        if (PAYLOAD_ERROR || !PAYLOAD) {
+          document.getElementById('doc-title').textContent = 'Deep Review Comments';
+          document.getElementById('doc-meta').textContent = 'Load error';
+          container.textContent = '';
+          const err = document.createElement('div');
+          err.className = 'empty error';
+          err.setAttribute('role', 'alert');
+          err.textContent =
+            PAYLOAD_ERROR || 'Could not load review comments from embedded payload.';
+          container.appendChild(err);
+          return;
+        }
+        const doc = PAYLOAD.document || {};
+        const rev = PAYLOAD.review || {};
+        document.getElementById('doc-title').textContent =
+          doc.display_name || 'Deep Review Comments';
+        document.getElementById('doc-meta').textContent =
+          `${rev.active_comments ?? 0} active · ${rev.dismissed_comments ?? 0} dismissed` +
+          (doc.page_count ? ` · ${doc.page_count} pages` : '');
+
+        const q = state.query.trim().toLowerCase();
+        const filtered = (Array.isArray(PAYLOAD.comments) ? PAYLOAD.comments : []).filter((c) => {
+          if (!c || typeof c !== 'object') return false;
+          if (c.dismissed && !state.showDismissed) return false;
+          if (state.filter === 'CITATIONS' && !c.citation_report) return false;
+          if (
+            state.filter !== 'ALL' &&
+            state.filter !== 'CITATIONS' &&
+            c.severity !== state.filter
+          ) {
+            return false;
+          }
+          if (!q) return true;
+          const haystack = [
+            c.comment_id,
+            c.summary,
+            c.body_markdown,
+            c.suggested_edit,
+            c.location?.quote?.exact,
+            c.location?.quoted_line_preview,
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        container.textContent = '';
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'No comments match the current filter.';
+          container.appendChild(empty);
+          return;
+        }
+
+        for (const c of filtered) {
+          const card = document.createElement('article');
+          card.className = `card${c.dismissed ? ' dismissed' : ''}`;
+
+          const top = document.createElement('div');
+          top.className = 'card-top';
+          const badge = document.createElement('span');
+          const safeSeverity = String(c.severity || 'SEVERITY_UNSPECIFIED').replace(
+            /[^A-Za-z0-9_-]/g,
+            '',
+          );
+          badge.className = `badge sev-${safeSeverity || 'SEVERITY_UNSPECIFIED'}`;
+          badge.textContent = c.severity || 'COMMENT';
+          top.appendChild(badge);
+
+          const loc = document.createElement('span');
+          loc.className = 'loc-pill';
+          const commentId = typeof c.comment_id === 'string' ? c.comment_id.trim() : '';
+          loc.textContent = [formatLocation(c.location), commentId]
+            .filter(Boolean)
+            .join(' · ');
+          top.appendChild(loc);
+
+          if (c.dismissed) {
+            const dis = document.createElement('span');
+            dis.className = 'dismissed-pill';
+            dis.textContent = 'Dismissed';
+            top.appendChild(dis);
+          }
+          card.appendChild(top);
+
+          const title = document.createElement('h2');
+          title.className = 'card-title';
+          title.textContent = c.summary || commentId || 'Review comment';
+          card.appendChild(title);
+
+          const quoteText =
+            c.location?.quote?.exact || c.location?.quoted_line_preview || '';
+          if (quoteText) {
+            const quote = document.createElement('blockquote');
+            quote.className = 'quote';
+            quote.textContent = `“${quoteText}”`;
+            card.appendChild(quote);
+          }
+
+          if (c.body_markdown) {
+            const body = document.createElement('p');
+            body.className = 'body';
+            body.textContent = c.body_markdown;
+            card.appendChild(body);
+          }
+
+          if (c.suggested_edit) {
+            const box = document.createElement('div');
+            box.className = 'block-box';
+            const header = document.createElement('div');
+            header.className = 'block-header';
+            const label = document.createElement('span');
+            label.textContent = 'Suggested edit';
+            header.appendChild(label);
+            header.appendChild(createCopyButton(c.suggested_edit));
+            const pre = document.createElement('pre');
+            pre.textContent = c.suggested_edit;
+            box.appendChild(header);
+            box.appendChild(pre);
+            card.appendChild(box);
+          }
+
+          if (c.citation_report && typeof c.citation_report === 'object') {
+            const cr = c.citation_report;
+            const box = document.createElement('div');
+            box.className = 'block-box';
+            const header = document.createElement('div');
+            header.className = 'block-header';
+            const label = document.createElement('span');
+            const refLabel = isPositiveInt(cr.ref_num)
+              ? `Citation #${cr.ref_num}`
+              : 'Citation';
+            const verdict =
+              typeof cr.final_verdict === 'string' ? cr.final_verdict.trim() : '';
+            label.textContent = [refLabel, verdict].filter(Boolean).join(' · ');
+            header.appendChild(label);
+            if (cr.retrieved_bibtex) {
+              header.appendChild(createCopyButton(cr.retrieved_bibtex));
+            }
+            box.appendChild(header);
+            const mismatches = (Array.isArray(cr.field_comparisons) ? cr.field_comparisons : [])
+              .filter((f) => f && !f.match)
+              .map((f) => {
+                const key = typeof f.field_key === 'string' ? f.field_key.trim() : '';
+                const detail = typeof f.detail === 'string' ? f.detail.trim() : '';
+                const parts = [key, detail].filter(Boolean).join(': ');
+                return parts ? `- ${parts}` : '';
+              })
+              .filter(Boolean);
+            const detailLines = [...mismatches];
+            if (typeof cr.search_rationale === 'string' && cr.search_rationale.trim()) {
+              detailLines.push(`Rationale: ${cr.search_rationale.trim()}`);
+            }
+            if (typeof cr.retrieved_bibtex === 'string' && cr.retrieved_bibtex.trim()) {
+              detailLines.push(
+                (detailLines.length > 0 ? '\n' : '') + cr.retrieved_bibtex.trim(),
+              );
+            }
+            const detailText = detailLines.join('\n');
+            if (detailText) {
+              const pre = document.createElement('pre');
+              pre.textContent = detailText;
+              box.appendChild(pre);
+            }
+            card.appendChild(box);
+          }
+
+          container.appendChild(card);
+        }
+      }
+
+      document.querySelectorAll('.chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.filter = btn.dataset.filter || 'ALL';
+          render();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.query = e.target.value;
+        render();
+      });
+
+      document.getElementById('show-dismissed').addEventListener('change', (e) => {
+        state.showDismissed = e.target.checked;
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

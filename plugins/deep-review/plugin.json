@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deep-review",
+  "displayName": "Deep Review",
+  "version": "0.2.1",
+  "description": "Interactive Deep Review manuscript and margin-comments viewer inside Antigravity with PDF bounding-box highlights, citation repair, live chat follow-up, and safe manuscript revisions.",
+  "category": "research",
+  "homepage": "https://research.google/deepreview",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Google Research",
+    "url": "https://research.google/deepreview"
+  },
+  "suggestedPrompts": [
+    "Load my Deep Review Drive folder and open the interactive manuscript & comments viewer",
+    "Walk me through the Critical and Major issues from my latest Deep Review",
+    "Review all flagged citations in my Deep Review and show verified BibTeX fixes when available"
+  ],
+  "keywords": [
+    "deep-review",
+    "peer-review",
+    "manuscript",
+    "academic-writing",
+    "research",
+    "citations",
+    "google-drive",
+    "google-docs"
+  ]
+}

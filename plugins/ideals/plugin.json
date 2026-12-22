@@ -1,0 +1,27 @@
+{
+  "name": "ideals",
+  "displayName": "Ideals",
+  "description": "Work with your Ideals virtual data rooms: find and read documents, manage rooms, folders, users and permissions, and handle Q&A for due diligence.",
+  "version": "1.0.2-agy.d52c2f13",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Ideals",
+    "url": "https://www.idealsvdr.com"
+  },
+  "homepage": "https://github.com/ideals-vdr/ideals-mcp-plugins/tree/main/antigravity",
+  "repository": "https://github.com/ideals-vdr/ideals-mcp-plugins",
+  "keywords": [
+    "data room",
+    "vdr",
+    "due diligence",
+    "m&a",
+    "documents",
+    "legal",
+    "q&a"
+  ],
+  "suggestedPrompts": [
+    "List my Ideals data rooms and show recent activity in the most active one",
+    "Find the latest signed NDA in my data room and summarize its key terms",
+    "Show open Q&A questions in my data room that have no answer yet"
+  ]
+}

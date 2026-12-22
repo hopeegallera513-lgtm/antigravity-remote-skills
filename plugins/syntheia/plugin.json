@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "syntheia",
+  "displayName": "Syntheia",
+  "version": "1.0.0-agy.40f3ba67",
+  "description": "Ask questions across your contracts and get answers quoted from the clause text, find provisions, and redline documents in your Syntheia workspace.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "List the documents in my Syntheia workspace and their indexing status",
+    "What is the termination notice period in each of my agreements? Quote the clause.",
+    "Redline the two Word documents in this folder with Syntheia and summarise the key changes"
+  ],
+  "author": {
+    "name": "Syntheia",
+    "url": "https://syntheia.io"
+  },
+  "homepage": "https://syntheia.io",
+  "repository": "https://github.com/asksyntheia/syntheia-antigravity-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "legal",
+    "contracts",
+    "document-analysis",
+    "clause-search",
+    "redline",
+    "document-comparison"
+  ]
+}

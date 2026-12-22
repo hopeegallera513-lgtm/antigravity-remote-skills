@@ -1,0 +1,15 @@
+{
+  "id": "spacefast",
+  "tier": "curated",
+  "displayName": "Spacefast",
+  "version": "0.10.0",
+  "description": "Build and share your AI work",
+  "homepage": "https://spacefast.com",
+  "keywords": [
+    "spacefast",
+    "publish-to-spacefast",
+    "artifact-sharing",
+    "publishing"
+  ],
+  "source": "https://github.com/spacefast/plugins/releases/download/plugins-v0.10.0/spacefast-plugins.zip"
+}

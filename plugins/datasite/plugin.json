@@ -1,0 +1,31 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "datasite",
+  "displayName": "Datasite",
+  "description": "Connect Antigravity to Datasite to discover deal rooms, search permitted content, review Q&A, and manage supported M&A workflows under existing access controls.",
+  "version": "1.0.0-agy.7a80081b",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Datasite",
+    "url": "https://www.datasite.com"
+  },
+  "homepage": "https://www.datasite.com",
+  "repository": "https://github.com/DatasiteAI/datasite-antigravity-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "M&A",
+    "due diligence",
+    "legal",
+    "virtual data room",
+    "contracts",
+    "document search"
+  ],
+  "skills": [
+    "mcp-skills/skills"
+  ],
+  "suggestedPrompts": [
+    "Show me the Datasite projects I can access and list the folders in [Project Name].",
+    "Search [Project Name] for documents referencing change-of-control provisions or pending litigation, and provide links to the matching sources.",
+    "Show me the open buyer Q&A questions in [Project Name] and their current status."
+  ]
+}

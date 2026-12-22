@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "research": {
+      "serverUrl": "https://api.alize.lu/mcp"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "google-cloud-agy-remote-beta",
+  "version": "0.1.1-20261221_1215_RC00",
+  "description": "AGY Remote Beta build of Google Cloud. Build, deploy, and operate on Google Cloud from your remote coding agent: get a free Starter Tier project and ship a full-stack web app to Cloud Run, or work safely in an existing Google Cloud codebase with gcloud and authentication best practices.",
+  "author": {
+    "name": "Google Cloud"
+  },
+  "homepage": "https://cloud.google.com/run/docs",
+  "keywords": [
+    "google cloud",
+    "gcloud",
+    "cloud run",
+    "gcp",
+    "firebase",
+    "firestore",
+    "authentication",
+    "onboarding"
+  ]
+}

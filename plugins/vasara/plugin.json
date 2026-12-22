@@ -1,0 +1,36 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "vasara",
+  "displayName": "Vasara",
+  "description": "Reliable Polish, Lithuanian and EU legal sources \u2013 legal acts and court rulings, including ECJ rulings, plus ECHR case law. Every result has a link your agent can cite.",
+  "version": "1.0.1-agy.7a200328",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Find rulings on contractual penalties that courts held to be grossly excessive and reduced.",
+    "Wyszukaj orzecznictwo, w kt\u00f3rym s\u0105dy uzna\u0142y zastrze\u017con\u0105 w umowie kar\u0119 umown\u0105 za ra\u017c\u0105co wyg\u00f3rowan\u0105 i dokona\u0142y jej miarkowania.",
+    "Rask teism\u0173 sprendimus, kuriuose sutartyje numatytos netesybos pripa\u017eintos ai\u0161kiai per didel\u0117mis ir suma\u017eintos."
+  ],
+  "author": {
+    "name": "Vasara",
+    "email": "hello@vasara.ai",
+    "url": "https://vasara.ai"
+  },
+  "homepage": "https://vasara.ai",
+  "repository": "https://github.com/Vasara-ai/antigravity-plugin",
+  "license": "MIT",
+  "keywords": [
+    "legal",
+    "law",
+    "legal-research",
+    "case-law",
+    "lithuania",
+    "poland",
+    "eu",
+    "ecj",
+    "cjeu",
+    "echr",
+    "rulings",
+    "legislation",
+    "mcp"
+  ]
+}

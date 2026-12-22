@@ -1,0 +1,28 @@
+{
+  "name": "stripe",
+  "displayName": "Stripe",
+  "version": "0.0.2",
+  "description": "Accept payments and grow your business. Stripe's official MCP server enables AI agents to manage customers, products, prices, payment links, invoices, subscriptions, and refunds, as well as search Stripe documentation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List our active Stripe products and their recurring subscription prices",
+    "Create a Stripe payment link for a $49/month Pro plan",
+    "Search Stripe documentation for how to verify webhook signatures"
+  ],
+  "author": {
+    "name": "Stripe",
+    "url": "https://stripe.com"
+  },
+  "homepage": "https://docs.stripe.com/mcp",
+  "repository": "https://github.com/stripe/ai",
+  "license": "MIT",
+  "keywords": [
+    "stripe",
+    "payments",
+    "webhooks",
+    "api",
+    "security",
+    "billing",
+    "mcp"
+  ]
+}

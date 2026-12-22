@@ -1,0 +1,121 @@
+#!/bin/sh
+# Launcher: registers bare `stitch` into Antigravity's bin directory on first
+# use (matching registerLauncherShims when sandbox is off) and runs the
+# bundled cross-platform stitch-cli.mjs launcher.
+set -eu
+
+TOOL=stitch
+IS_FALLBACK=0
+if [ -z "${ANTIGRAVITY_APP_DATA_DIR:-}" ]; then
+  ANTIGRAVITY_APP_DATA_DIR="$HOME/.gemini/antigravity"
+  IS_FALLBACK=1
+fi
+
+# Resolve the launcher path, following shim symlinks until we reach the plugin
+# tree containing `scripts/stitch-cli.mjs` (stopping before symlink-farm/CAS
+# leaf links so relative plugin paths remain intact).
+TARGET_FILE=$0
+while [ -L "$TARGET_FILE" ]; do
+  TARGET_DIR=$(CDPATH= cd -- "$(dirname -- "$TARGET_FILE")" && pwd)
+  if [ -f "$TARGET_DIR/../../../scripts/stitch-cli.mjs" ]; then
+    break
+  fi
+  TARGET_FILE=$(readlink "$TARGET_FILE")
+  case "$TARGET_FILE" in
+    /*) ;;
+    *) TARGET_FILE="$TARGET_DIR/$TARGET_FILE" ;;
+  esac
+done
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$TARGET_FILE")" && pwd)
+REAL_SCRIPT="$SCRIPT_DIR/$TOOL"
+PLUGIN_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/../../.." && pwd)
+
+# Self-register into Antigravity's bin directory (already in PATH for agent).
+SHIM="$ANTIGRAVITY_APP_DATA_DIR/bin/$TOOL"
+if [ ! -e "$SHIM" ]; then
+  mkdir -p "$ANTIGRAVITY_APP_DATA_DIR/bin" 2>/dev/null || true
+  if ln -sf "$REAL_SCRIPT" "$SHIM" 2>/dev/null && [ "$IS_FALLBACK" = "0" ]; then
+    echo "Registered '$TOOL' into PATH ($SHIM). It can now be run directly." >&2
+  fi
+fi
+
+# Resolve node/nodejs strictly from absolute PATH directories outside
+# node_modules/.bin and $PWD (unless $HOME is at or below $PWD so user-scoped
+# Node version managers such as ~/.nvm still resolve from home or /).
+SAFE_PWD=$(pwd -P 2>/dev/null || pwd)
+SAFE_HOME=""
+if [ -n "${HOME:-}" ] && [ -d "$HOME" ]; then
+  SAFE_HOME=$(CDPATH= cd -- "$HOME" 2>/dev/null && pwd -P || printf '%s' "$HOME")
+fi
+SKIP_PWD_FILTER=0
+if [ -n "$SAFE_HOME" ]; then
+  case "$SAFE_HOME" in
+    "$SAFE_PWD"|"$SAFE_PWD"/*) SKIP_PWD_FILTER=1 ;;
+  esac
+  if [ "$SAFE_PWD" = "/" ]; then
+    SKIP_PWD_FILTER=1
+  fi
+fi
+
+find_safe_node() {
+  cand_name=$1
+  old_ifs=$IFS
+  IFS=:
+  set -f
+  for raw_dir in ${PATH:-}; do
+    set +f
+    IFS=$old_ifs
+    case "$raw_dir" in
+      /*) ;;
+      *) continue ;;
+    esac
+    dir=$raw_dir
+    while [ "$dir" != "/" ] && [ "${dir%/}" != "$dir" ]; do
+      dir=${dir%/}
+    done
+    real_dir=$(CDPATH= cd -- "$dir" 2>/dev/null && pwd -P || printf '%s' "$dir")
+    case "$dir" in
+      */node_modules/.bin|*/node_modules/.bin/*) continue ;;
+    esac
+    case "$real_dir" in
+      */node_modules/.bin|*/node_modules/.bin/*) continue ;;
+    esac
+    if [ "$dir" = "$SAFE_PWD" ] || [ "$real_dir" = "$SAFE_PWD" ]; then
+      continue
+    fi
+    if [ "$SKIP_PWD_FILTER" = "0" ]; then
+      case "$dir" in
+        "$SAFE_PWD"|"$SAFE_PWD"/*) continue ;;
+      esac
+      case "$real_dir" in
+        "$SAFE_PWD"|"$SAFE_PWD"/*) continue ;;
+      esac
+    fi
+    if [ -f "$dir/$cand_name" ] && [ -x "$dir/$cand_name" ]; then
+      printf '%s\n' "$dir/$cand_name"
+      return 0
+    fi
+  done
+  set +f
+  IFS=$old_ifs
+  return 1
+}
+
+NODE_BIN=$(find_safe_node node || find_safe_node nodejs || true)
+if [ -z "$NODE_BIN" ] && [ "${1:-}" = "context-provider" ]; then
+  NODE_BIN=$(find_safe_node agy-node || true)
+fi
+if [ -z "$NODE_BIN" ]; then
+  printf '%s\n' '{"success":false,"error":{"code":"FAILED_PRECONDITION","reason":"NODE_NOT_FOUND","message":"Node.js is not installed (or not on PATH). The Stitch CLI needs Node.js 22.21+ or 24.5+. Stop and tell the user to install Node.js 22.21+ or 24.5+ (for example from https://nodejs.org or their Node version manager), then try again. Do not install Node.js, edit PATH, or work around this yourself.","requiredNode":">=22.21 <23 || >=24.5"}}'
+  echo "error: Node.js 22.21+ (or 24.5+) is required to run the Stitch CLI launcher." >&2
+  exit 127
+fi
+
+unset STITCH_LAUNCHER_FALLBACK_NODE
+if [ "${1:-}" = "context-provider" ]; then
+  exec "$NODE_BIN" --preserve-symlinks --preserve-symlinks-main \
+    "$PLUGIN_DIR/mcp_server.mjs" "$@"
+fi
+
+exec "$NODE_BIN" --preserve-symlinks --preserve-symlinks-main \
+  "$PLUGIN_DIR/scripts/stitch-cli.mjs" "$@"

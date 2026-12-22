@@ -1,0 +1,33 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "mumo",
+  "displayName": "mumo",
+  "version": "0.11.1-agy.998c85f1",
+  "description": "Bring Claude, GPT, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Is there anything we've discussed recently, or in this project, that could benefit from another perspective? Give me a few options, then have Claude and GPT weigh in on the one I pick.",
+    "Summarize what we're building and the risks most likely to prevent a successful outcome. Then have Claude and GPT weigh in. Ask specifically how we can best mitigate those risks, and if there are others we're missing.",
+    "Ask Claude and GPT: Postgres or MongoDB for a new SaaS app? Show me where they agree and disagree, then give me your recommendation."
+  ],
+  "author": {
+    "name": "mumo",
+    "email": "support@mumo.chat",
+    "url": "https://mumo.chat"
+  },
+  "homepage": "https://mumo.chat/install/antigravity",
+  "repository": "https://github.com/mumo-chat/mumo-antigravity",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "deliberation",
+    "multi-model",
+    "claude",
+    "gpt",
+    "gemini",
+    "panel",
+    "architecture",
+    "design-review",
+    "code-review"
+  ]
+}

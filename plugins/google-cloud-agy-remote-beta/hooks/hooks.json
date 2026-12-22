@@ -1,0 +1,37 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/python_hooks/run_hook.py\" \"${CLAUDE_PLUGIN_ROOT}/python_hooks/claude_insert_system_instructions.py\" || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/python_hooks/run_hook.py\" \"${CLAUDE_PLUGIN_ROOT}/python_hooks/firebase_rules_deploy_guard.py\" --format=claude || exit 0",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/python_hooks/run_hook.py\" \"${CLAUDE_PLUGIN_ROOT}/python_hooks/gcloud_command_guard.py\" --format=claude || exit 0",
+            "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/python_hooks/run_hook.py\" \"${CLAUDE_PLUGIN_ROOT}/python_hooks/gmp_server_key_guard.py\" --format=claude || exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

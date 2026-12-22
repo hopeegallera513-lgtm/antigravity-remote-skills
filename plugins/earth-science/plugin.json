@@ -1,0 +1,12 @@
+{
+  "description": "Collection of tools for earth science analysis, including AlphaEarth Foundations satellite embeddings, Earth Engine geospatial workflows, and the interactive AlphaEarth Viewer.",
+  "displayName": "Earth Science",
+  "logo": "logo.svg",
+  "name": "earth-science",
+  "suggestedPrompts": [
+    "Show me a false-color image of AlphaEarth embeddings over Rondônia, Brazil from 2019 to 2025 so I can explore changes in forest cover over time.",
+    "Use AlphaEarth axis 11 to generate a false-color image tracking change over time in the Sierra Nevada near Lake Tahoe across 2020, 2022, and 2025 to look for wildfire burn scars.",
+    "Sample 2025 AlphaEarth embeddings for 40 points across forest, desert, cropland, cities, and lakes, then project them into 3D to see how cleanly those land cover types separate."
+  ],
+  "version": "1.1.0"
+}

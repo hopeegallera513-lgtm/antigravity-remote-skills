@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "StitchMCP": {
+      "command": "node",
+      "args": [
+        "--preserve-symlinks",
+        "--preserve-symlinks-main",
+        "${PLUGIN_ROOT}/mcp_server.mjs"
+      ],
+      "timeoutSeconds": 900,
+      "tools": {
+        "project_preview": {
+          "eager": true
+        },
+        "project_open": {
+          "eager": true
+        }
+      }
+    }
+  }
+}

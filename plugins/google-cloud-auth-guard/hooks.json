@@ -1,0 +1,16 @@
+{
+  "google-cloud-auth-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|run_shell_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I ./hooks/gcloud_auth_guard.py || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

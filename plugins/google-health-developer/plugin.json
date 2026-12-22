@@ -1,0 +1,27 @@
+{
+  "name": "google-health-developer",
+  "displayName": "Google Health Developer",
+  "version": "1.0.0",
+  "description": "Search and retrieve Google Health API documentation and Android Health Connect guides via the Health Developer MCP server.",
+  "logo": "https://www.gstatic.com/images/branding/productlogos/google_developers/v8/192px.svg",
+  "author": {
+    "name": "Google LLC",
+    "url": "https://developers.google.com/health"
+  },
+  "homepage": "https://developers.google.com/health/mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "google-health",
+    "health",
+    "wearables",
+    "fitness",
+    "mcp",
+    "documentation",
+    "api"
+  ],
+  "suggestedPrompts": [
+    "Which OAuth scopes does the Google Health API use, and which data types map to each scope?",
+    "Show me how to fetch daily sleep stages and heart rate metrics using the Google Health REST API",
+    "How do I set up webhook subscriptions in the Google Health API to receive updates when new sleep or workout data arrives?"
+  ]
+}

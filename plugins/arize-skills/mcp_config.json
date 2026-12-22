@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "ax": {
+      "serverUrl": "https://api.arize.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ARIZE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "ARIZE_API_KEY",
+          "title": "Arize API Key",
+          "description": "Create one in Arize AX under Settings > API Keys (+ New API Key). Keys start with ak-. The agent gets the same access as the key, so use one scoped to what it should see and change.",
+          "link": "https://arize.com/docs/api-clients/mcp/authentication",
+          "secret": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "google-cloud-auth-guard",
+  "version": "1.0.0",
+  "description": "Enforces verified Google Cloud sign-in before gcloud commands.",
+  "hooks": ["hooks.json"]
+}

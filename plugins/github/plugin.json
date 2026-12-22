@@ -1,0 +1,7 @@
+{
+  "name": "github",
+  "displayName": "GitHub",
+  "version": "0.0.18",
+  "description": "Review pull requests, triage issues, debug GitHub Actions runs, and call the GitHub API from your AI tools. Sets up the official gh CLI for you.",
+  "logo": "assets/logo.svg"
+}

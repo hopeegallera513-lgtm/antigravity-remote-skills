@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "forge-agent-lens",
+  "displayName": "CoreWeave Forge Agent Lens",
+  "version": "0.2.0",
+  "description": "Export Google Antigravity agent, model, tool, and sub-agent spans through the CoreWeave Forge SDK.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Verify my CoreWeave Agent Lens setup and prerequisites",
+    "Configure CoreWeave Agent Lens privacy mode to exclude prompt and tool content",
+    "Troubleshoot why my traces are not appearing in CoreWeave Agent Lens"
+  ],
+  "author": {
+    "name": "CoreWeave",
+    "url": "https://www.coreweave.com"
+  },
+  "homepage": "https://docs.coreweave.com/products/agent-lens/what-is-agent-lens",
+  "repository": "https://github.com/coreweave/forge-agent-lens-for-google-antigravity",
+  "license": "Apache-2.0",
+  "keywords": [
+    "coreweave",
+    "forge",
+    "agent-lens",
+    "wandb",
+    "weave",
+    "tracing",
+    "observability"
+  ]
+}

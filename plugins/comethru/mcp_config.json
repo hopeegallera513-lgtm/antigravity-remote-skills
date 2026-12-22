@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "comethru": {
+      "url": "https://www.comethru.app/api/mcp"
+    }
+  }
+}

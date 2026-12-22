@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Deep Review</title>
+    <!-- Host bridge for live Antigravity Sidecar mode (stripped for standalone HTML). -->
+    <script src="/preload.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="dr-shell">
+      <header class="dr-header">
+        <div class="dr-header-left">
+          <div class="dr-brand-badge" aria-hidden="true">DR</div>
+          <div class="dr-title-group">
+            <h1 id="doc-title" class="dr-title">Deep Review</h1>
+            <div id="doc-meta" class="dr-subtitle">Loading review…</div>
+          </div>
+        </div>
+        <div class="dr-header-controls">
+          <select
+            id="review-switcher"
+            class="dr-select hidden"
+            aria-label="Select loaded review"></select>
+          <div id="zoom-controls" class="dr-segmented hidden" aria-label="Manuscript zoom">
+            <button id="zoom-out" class="dr-icon-btn" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+            <span id="zoom-label" class="dr-zoom-label">100%</span>
+            <button id="zoom-in" class="dr-icon-btn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+          <div class="dr-segmented" role="group" aria-label="Layout mode">
+            <button id="layout-split" class="dr-seg-btn active" type="button">Split</button>
+            <button id="layout-comments" class="dr-seg-btn" type="button">Comments</button>
+          </div>
+          <button
+            id="ask-paper-btn"
+            class="dr-btn dr-btn-primary hidden"
+            type="button">
+            Ask Antigravity
+          </button>
+          <button id="refresh-btn" class="dr-btn hidden" type="button" title="Refresh latest review">
+            Refresh
+          </button>
+          <button id="import-btn" class="dr-btn hidden" type="button">
+            Load files
+          </button>
+          <input
+            id="file-input"
+            type="file"
+            class="hidden"
+            multiple
+            accept=".json,.md,.pdf,.txt,.png,.jpg,.jpeg,.webp" />
+        </div>
+      </header>
+
+      <main id="workspace" class="dr-workspace">
+        <section id="empty-state" class="dr-empty-state hidden">
+          <div class="dr-empty-card">
+            <h2>No Deep Review loaded yet</h2>
+            <p class="dr-empty-copy">
+              Click <strong>Open in Antigravity</strong> from Deep Review or load an exported
+              review folder to inspect the annotated manuscript and margin comments.
+            </p>
+            <button id="empty-import-btn" class="dr-btn dr-btn-primary" type="button">
+              Load Local Export Files
+            </button>
+          </div>
+        </section>
+
+        <section id="manuscript-pane" class="dr-manuscript-pane hidden" aria-label="Manuscript">
+          <div id="manuscript-canvas" class="dr-manuscript-canvas"></div>
+        </section>
+
+        <aside id="feedback-pane" class="dr-feedback-pane hidden" aria-label="Review feedback">
+          <div id="overall-card-container"></div>
+          <div class="dr-toolbar">
+            <input
+              id="search-input"
+              class="dr-search"
+              type="search"
+              placeholder="Search comments, quotes, or citations…"
+              aria-label="Search review comments" />
+            <div id="severity-chips" class="dr-chip-row" role="group" aria-label="Filter by severity"></div>
+            <div class="dr-toolbar-footer">
+              <label class="dr-checkbox-label">
+                <input id="show-dismissed" type="checkbox" />
+                <span id="dismissed-label">Show dismissed (0)</span>
+              </label>
+              <span id="visible-count" class="dr-visible-count"></span>
+            </div>
+          </div>
+          <div id="comments-list" class="dr-comments-list" role="list"></div>
+        </aside>
+      </main>
+
+      <div id="toast" class="dr-toast hidden" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>

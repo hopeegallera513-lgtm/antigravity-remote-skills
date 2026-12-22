@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "harvey": {
+      "url": "https://api.harvey.ai/hosted_mcp/mcp",
+      "oauth": {
+        "clientId": "${OAUTH_CLIENT_ID}",
+        "clientSecret": "${OAUTH_CLIENT_SECRET}"
+      },
+      "variables": [
+        {
+          "name": "OAUTH_CLIENT_ID",
+          "title": "OAuth 2.0 Client ID",
+          "description": "OAuth 2.0 Client ID provisioned by your Harvey workspace admin or Harvey representative, with redirect URI https://antigravity.google/oauth-callback registered.",
+          "link": "https://developers.harvey.ai/guides/harvey_mcp"
+        },
+        {
+          "name": "OAUTH_CLIENT_SECRET",
+          "title": "OAuth 2.0 Client Secret",
+          "description": "OAuth 2.0 Client Secret paired with your Harvey Client ID, provided by your Harvey workspace admin or Harvey representative.",
+          "link": "https://developers.harvey.ai/guides/harvey_mcp"
+        }
+      ]
+    }
+  }
+}

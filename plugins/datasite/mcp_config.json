@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vdr": {
+      "serverUrl": "https://mcp.global.datasite.com/mcp",
+      "oauth": {
+        "clientId": "ds_dp_live_0544b1f4e73c73013b05576b04c09ce5"
+      },
+      "timeoutSeconds": 120
+    }
+  }
+}
